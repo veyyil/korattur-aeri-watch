@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Korattur Lake Watch | KAPMI</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f8f4;color:#153d35;font:16px/1.5 Arial,sans-serif}header{background:#103e35;color:white}main,nav{width:min(1240px,92%);margin:auto}nav,.flex,.tabs,.years,.tools,summary{display:flex;align-items:center;gap:12px}nav{height:70px;gap:32px}nav a,button,a{color:inherit;font:600 14px Arial;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}nav a:first-child{font-size:21px;letter-spacing:1px;margin-right:auto}button,select,input{border:1px solid #d5dfd9;border-radius:8px;background:white;color:inherit;padding:10px 14px;font-size:14px}button:hover,select:hover{filter:brightness(.95)}svg{width:21px;height:21px;vertical-align:middle;flex:none}nav svg{width:48px;height:44px}h1,h2,h3,p{margin:0}h1,h2{font:normal  clamp(37px,4vw,58px)/1.12 Georgia;letter-spacing:-.04em}h2{font-size:34px;margin-bottom:15px}h3{font-size:20px}p{color:#536760}main{padding:32px 0 70px}.tabs{margin:24px 0 14px;gap:8px}.tabs button{display:flex;align-items:center;gap:8px;border-radius:24px;padding:11px 20px;font-size:15px}.tabs svg,.accent{color:var(--ink)}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:transparent}.tabs button[aria-pressed=true] svg{color:white}
+.frame,article,details,.metric,.box{background:white;border:1px solid #dbe2dc;border-radius:16px;overflow:hidden}.frame{box-shadow:0 4px 18px #143b3010}.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}#map{position:relative;height:var(--map-height);background:#203f38;overflow:hidden;isolation:isolate;touch-action:none;cursor:grab}#map:active{cursor:grabbing}#world{position:absolute;left:50%;top:50%;transform-origin:center}#world>img,#outline{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;user-select:none}#outline{filter:drop-shadow(0 1px 2px #153a30)}.pin{position:absolute;transform:translate(-50%,-50%);padding:9px 14px;border-radius:30px;box-shadow:0 2px 12px #0005;border:2px solid white;background:var(--ink);color:white;white-space:nowrap}.pin svg{margin-right:6px}.mapUI{position:absolute;display:flex;gap:6px;z-index:2}.tools{top:16px;left:16px}.mapUI button,.tools select{box-shadow:0 1px 6px #0002;border:0}.zoom{right:16px;top:16px;flex-direction:column}.zoom button{width:38px;height:38px;padding:0;font-size:23px}#credit,#cloud{color:white;font-size:12px;padding:2px 7px}
+#credit{background:#102d29;text-align:right}
+#cloud{position:absolute;bottom:0;left:0;max-width:calc(100% - 170px);text-shadow:0 1px 3px #000,0 0 3px #000}aside{display:flex;flex-direction:column}.copy{padding:22px 26px}.label{font:700 13px Arial;letter-spacing:1.5px;text-transform:uppercase}.count{font:normal 62px/1 Georgia;letter-spacing:-2px;margin:11px 0 4px}.copy p{margin:12px 0;font-size:16px}.copy a,.link{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.years{padding:16px;gap:4px;border-top:1px solid #ddd}.years button{border:none;flex:auto;padding:10px 8px;white-space:nowrap}.years button.active{background:#174b40;color:white}.years span{font-size:14px;margin:0 13px 0 4px;font-weight:bold;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.metric{padding:22px;text-align:left;display:flex;align-items:center;gap:16px}.metric.selected{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.bubble{padding:13px;background:var(--tint);border-radius:50%;color:var(--ink)}.bubble svg{width:28px;height:28px}strong{font-size:25px}small{font-size:13px;color:#586b65;display:block;font-weight:400;margin-top:4px}section,details{margin-top:40px;scroll-margin:20px}article,.box,details{padding:24px}article{border-top:4px solid var(--ink)}article p{margin:14px 0}article button{margin-top:18px}summary{cursor:pointer;font-weight:bold;justify-content:space-between}summary:after{content:'+';font-size:24px}details[open] summary:after{content:'−'}details p{margin-top:14px}.box a{display:block;padding:14px 0;font-size:16px;line-height:1.45}.box a+a{border-top:1px solid #ddd}.copy label{display:block;margin:7px 0;font-size:14px}input[type=checkbox]{accent-color:#154b40}input[type=date]{padding:6px;max-width:100%}#scene{width:100%;margin:12px 0}.bars{height:90px;display:flex;gap:4px;align-items:end;margin:15px 0}.bars button{margin:0;padding:0;flex:1;background:#3980ae;border:0;border-radius:4px 4px 0 0}.bars button:hover{background:#103e35}.wrap{flex-wrap:wrap}
+@media(max-width:900px){.years{overflow:auto}.years span{display:none}.grid{gap:9px}.metric{padding:13px;gap:9px}.bubble{padding:7px}.layout{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.copy{padding:18px}article{padding:16px}nav{gap:16px}}
+@media(max-width:740px){nav{height:58px;gap:13px}nav a:first-child{font-size:16px;gap:5px}nav svg{width:32px}nav a{font-size:13px}nav a:nth-child(2){display:none}main{padding-top:18px}.tabs{gap:4px;margin:16px 0 10px}.tabs button{padding:10px 4px;flex:auto;justify-content:center;font-size:13px;gap:3px}.tabs svg{width:16px}.layout{display:flex;flex-direction:column}#map,.map-sidebar{width:100%}#map{height:var(--map-height)}aside{display:block}.count{font-size:40px}.copy h3{font-size:17px}.copy p{font-size:15px}.years{padding:9px}.grid{grid-template-columns:1fr}.metric{border-radius:12px}.metric strong{font-size:20px}.tools{top:10px;left:10px}.zoom{top:10px;right:10px}.tools select{font-size:13px}.label{font-size:12px}.box,details{padding:16px}}
+@media(max-width:380px){.tabs svg{display:none}nav{gap:9px}}
+.brand img{width:44px;height:44px;object-fit:contain;border-radius:50%;background:#fff}
+nav a.brand{font-size:15px;letter-spacing:0;line-height:1.2}
+.timeline{padding:20px;border-top:1px solid #dbe2dc}.timeline-title{justify-content:space-between;margin-bottom:10px}.timeline h2{font-size:25px;margin:0}.timeline output{font-weight:700}.range{flex-wrap:wrap}.range label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}.range button{align-self:end}.timeline p{margin:10px 0;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+
+
+.pin{z-index:1}.pin.dot{padding:0;border-radius:50%;opacity:.86;box-shadow:0 1px 6px #0005}.pin.dot:hover,.pin.dot:focus-visible{opacity:1;z-index:2}.pin img{width:34px;height:34px;border-radius:50%;object-fit:cover;display:block}.pin.picture{padding:0;border:3px solid var(--ink)}.selection-photo{width:100%;border-radius:10px;margin:6px 0}
+.plot{height:auto;width:100%;display:block;margin:14px 0 6px;overflow:visible}.plot text{font-size:12px;fill:#52645a}.plot [tabindex]{cursor:pointer}.plot [tabindex]:focus{stroke:#142e20;stroke-width:2}.plot [tabindex]:hover{stroke:#142e20;stroke-width:2}.chart-key{display:flex;gap:10px;flex-wrap:wrap;font-size:13px}.chart-key b{border-left:8px solid var(--key);padding-left:6px}.data-list{margin:9px 0;padding-left:19px;font-size:14px}.archive-line{display:block;padding:5px 0;border-bottom:1px solid #edf2ed;font-size:14px}.year-water{font-size:13px;width:100%;border-collapse:collapse;text-align:right}.year-water th,.year-water td{padding:5px;border-bottom:1px solid #edf2ed}.year-water th:first-child,.year-water td:first-child{text-align:left}
+@media(max-width:740px){nav a.brand{font-size:11px;max-width:195px}nav .brand img{width:32px;height:32px}nav a{font-size:12px}nav{gap:10px}.timeline{padding:13px}.timeline h2{font-size:21px}.range{gap:8px}}
+.bird-bars{height:96px;display:flex;gap:3px;margin:10px 0}.bird-bars span{position:absolute;bottom:0;left:0;right:0}
+.goal{margin-top:10px;color:#153d35;font-size:clamp(18px,2.1vw,23px);font-weight:700}
+
+
+
+
+
+
+
+.tools{z-index:4}
+#cloud,#noSatellite{z-index:2;pointer-events:none}
+#noSatellite{position:absolute;bottom:57px;left:14px;max-width:80%;background:#102d29;color:white;border-radius:7px;padding:7px 10px;font-size:14px}
+#base[hidden]{display:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.timeline-presets{gap:7px}
+.timeline-presets [aria-pressed=true]{background:#174b40;border-color:#174b40;color:white}
+.timeline-title{gap:7px;flex-wrap:wrap}.timeline-title output{font-size:14px;color:#52645b}
+
+.tabs button{white-space:nowrap}
+@media(max-width:740px){
+
+ .tabs button{font-size:12px}.tabs svg{width:14px}
+ .timeline-title output{font-size:12px}
+}
+@media(max-width:430px){.tabs svg{display:none}}
+
+.layout{--map-height:clamp(420px,39vw,525px)}
+.map-meta{position:absolute;bottom:0;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;z-index:3;cursor:default}
+#layerOptions{display:grid;grid-template-columns:max-content;gap:1px;margin:0 4px 0 0;padding:4px 6px;border:0;border-radius:6px;background:#102d29e8;color:white;font-size:12px;line-height:1.15}
+#layerOptions label{display:flex;align-items:center;gap:3px;min-height:18px;cursor:pointer}
+#layerOptions input{width:12px;height:12px;margin:0;accent-color:var(--layer)}
+#layerOptions label[hidden]{display:none}
+#layerOptions label[data-boundary]{margin-top:3px;padding-top:4px;border-top:1px solid #fff4}
+#layerOptions label svg{width:12px;height:12px;color:var(--layer)}
+#layerOptions label{gap:5px}
+.layer-swatch{width:10px;height:10px;border-radius:50%;background:var(--layer);flex:none}
+[data-boundary] .layer-swatch{width:12px;height:0;border-radius:0;border-top:2px dashed var(--layer)}
+#credit:empty{display:none}
+
+#noSatellite{bottom:14px;max-width:calc(100% - 175px)}
+.map-sidebar{height:var(--map-height);min-width:0;overflow:auto;background:#f6f9f6;border-left:1px solid #dbe2dc}
+
+
+#selection{margin:0;padding:18px 22px;scroll-margin:12px}
+#selection h3{font-size:16px;margin-bottom:4px}
+#selection p{margin:5px 0;font-size:14px}
+#selection .data-list{margin:5px 0}
+.pin[aria-current=true]{outline:2px solid white;outline-offset:2px;opacity:1;z-index:2}
+.selection-photo{max-width:250px;height:auto}
+#rangeError{color:#96382c}
+
+#cards{grid-template-columns:minmax(0,1fr);gap:12px}
+#cards article{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,3fr);gap:18px 26px;align-items:start;border-top-width:1px;border-left:4px solid var(--ink)}
+.insight-overview h3{line-height:1.25}.insight-content{min-width:0}
+.insight-content > :first-child{margin-top:0}
+
+
+.insight-content .plot{max-height:260px}
+@media(max-width:740px){
+ .layout{--map-height:clamp(300px,85vw,440px)}
+ .map-sidebar{height:auto;max-height:min(360px,55vh);border-left:0}
+ #selection{padding:12px 18px}
+ #layerOptions{font-size:11px;column-gap:5px}
+ #credit,#cloud{font-size:11px}
+
+ #noSatellite{max-width:calc(100% - 146px)}
+
+ #cards article{grid-template-columns:minmax(0,1fr);gap:10px}
+
+
+}
+
+#outline[hidden]{display:none}
+#basemaps{gap:0;padding:2px;border-radius:9px;background:#fff;box-shadow:0 1px 6px #0002}
+#basemaps button{padding:7px 10px;box-shadow:none}
+#basemaps [aria-pressed=true]{color:#fff;background:#174b40}
+#range{display:grid;grid-template-columns:max-content minmax(85px,155px) minmax(85px,155px) max-content;align-items:end;gap:7px}
+#range button,#range select{height:39px;padding:7px 10px}
+#range label{min-width:0;gap:3px}
+#range select{width:100%;appearance:none;padding-right:25px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%23153d35' stroke-width='1.5'/%3E%3C/svg%3E") right 8px center no-repeat}
+#rangeSummary{margin-bottom:0}
+.insights-archive{margin:-4px 0 0}
+.bird-bars .year-bar{flex:1;position:relative;min-width:0;font-size:12px;color:#54655b;text-align:center}
+.bird-bars .year-bar::before{content:"";position:absolute;bottom:18px;left:8%;right:8%;height:calc(var(--bar)*.78);background:#b63767;border-radius:3px 3px 0 0}
+.bird-bars .year-bar span{position:absolute;bottom:0;left:0;right:0}
+@media(max-width:740px){
+ #range{grid-template-columns:max-content minmax(0,1fr) minmax(0,1fr) max-content;gap:4px}
+ #range button,#range select{height:36px;font-size:11px;padding:4px 5px}
+ #range select{padding-right:14px;background-position:right 3px center;background-size:7px auto}
+ .timeline-presets{gap:3px}
+ #basemaps button{font-size:12px;padding:7px 9px}
+ .bird-bars .year-bar{font-size:10px}
+}
+@media(max-width:355px){
+ #range button{max-width:63px}
+ #range button,#range select{font-size:10px}
+}
+
+.single-month{margin-top:18px;padding-top:15px;border-top:1px solid #dbe2dc}
+.month-header{justify-content:space-between;gap:8px;flex-wrap:wrap}
+.month-header h3{font-size:17px}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.insight-detail{margin-top:14px;padding-top:14px;border-top:1px solid #dbe2dc}
+.insight-detail h4{font-size:15px;margin:0 0 7px}
+.bird-evidence-grid{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.45fr);gap:16px}
+.insight-content .activity-note{margin-top:10px}
+.site-footer{background:#103e35;color:white;padding:20px 0}
+.site-footer div{width:min(1240px,92%);margin:auto;font-size:14px}
+.site-footer strong{font-size:16px}
+@media(max-width:740px){
+
+ .bird-evidence-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+
+.chapter-overview{border-bottom:1px solid #dbe2dc}
+.chapter-overview .copy{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr);align-items:center;gap:12px 24px;padding:16px 22px;min-height:112px}
+.overview-metric{display:flex;align-items:baseline;gap:9px;margin-top:4px}
+.overview-metric .count{font-size:44px;line-height:1;margin:0}
+.overview-metric h3{font-size:17px;line-height:1.25}
+.overview-copy p{margin:3px 0;font-size:14px}
+.overview-copy small{margin-top:4px}
+.overview-copy a{display:inline-block;margin-top:4px}
+
+@media(max-width:740px){
+ .chapter-overview .copy{grid-template-columns:minmax(0,1fr);min-height:0;gap:5px;padding:13px}
+ .overview-metric .count{font-size:36px}
+ .overview-metric h3{font-size:16px}
+ .overview-copy p{font-size:13px}
+ #selection{border-top:1px solid #dbe2dc}
+}
+
+.month-header{align-items:flex-start}
+.month-header #monthChartSelected{margin:2px 0 0;font-size:13px;color:#536760}
+.month-navigation{gap:5px}
+.month-navigation button{font-size:13px;padding:6px 9px}
+.month-plot{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px;margin-top:10px}
+.month-scale{display:flex;flex-direction:column;justify-content:space-between;height:76px;padding-top:0;text-align:right;color:#536760;font-size:11px}
+.month-scroll{overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}
+#monthBars{display:flex;width:max-content}
+.month-bar{display:grid;grid-template-rows:76px 29px;min-height:105px;width:31px;padding:0;border:0;border-radius:0;background:none;flex:none;font:500 11px Arial,sans-serif}
+.month-plot-area{display:flex;flex-direction:column-reverse;align-items:stretch;border-bottom:1px solid #a3beb0;background:#f2f6f2;padding:0 6px;position:relative}
+.month-segment{display:block;flex:none;height:var(--size);background:var(--bar);border-radius:1px 1px 0 0}
+.month-plot-area::after{content:"";position:absolute;bottom:1px;left:6px;right:6px;border-top:1px solid #a3beb0;z-index:0}
+.month-segment{z-index:1}
+.month-axis-label{padding-top:4px;line-height:1.05;color:#536760}
+.month-axis-label small{font-size:10px;font-weight:700;margin-top:3px;color:#153d35}
+.month-bar.is-january .month-plot-area{border-left:1px solid #c7d8ce}
+.month-bar:hover .month-plot-area,.month-bar:focus-visible .month-plot-area{background:#e2eee5}
+.month-bar[aria-pressed=true] .month-plot-area{background:#deebe3;box-shadow:inset 0 0 0 2px #174b40}
+.month-bar[aria-pressed=true] .month-axis-label{font-weight:700;color:#174b40}
+.month-bar:focus-visible{outline:2px solid #174b40;outline-offset:-2px;position:relative;z-index:2}
+.overview-copy .activity-note{margin-top:7px}
+@media(max-width:740px){
+ .month-bar{width:29px}
+ .month-navigation button{font-size:12px;padding:5px 7px}
+ .month-header #monthChartSelected{font-size:12px}
+}
+
+#monthWaterKey[hidden]{display:none}
+#monthWaterKey{margin-top:4px}
+#monthBars.is-paired .month-plot-area{flex-direction:row;align-items:end;gap:2px;padding-inline:4px}
+#monthBars.is-paired .month-segment{flex:1}
+.selection-photo{max-width:min(250px,100%)}
+
+#workLegend{margin:0;padding:0;border:0;border-radius:0;background:transparent}
+#workLegend summary{gap:6px;padding:2px 0;font-size:inherit}
+#workLegend summary::after{font-size:13px;line-height:1}
+#workLegend label{padding-left:3px}
+</style></head>
+<body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Lake map</a><a href="#insights">Insights</a><a href="#record">In the media</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
+<main><h1>Korattur Lake Watch</h1>
+<p class="goal">Towards making Korattur Lake a bird sanctuary.</p>
+<div class="tabs" id="explore"></div>
+<div class="frame"><div id="story" class="chapter-overview"></div><div class="layout"><div id="map" aria-label="Interactive map of Korattur Lake">
+<div id="world"><img id="base" alt="Korattur Lake"><img id="water" alt=""><img id="vegetation" alt=""><svg id="outline" viewBox="0 0 1568 1500"><polygon fill="#33a58c12" stroke="#a2ffe0" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div></div>
+<div class="mapUI tools" id="basemaps" role="group" aria-label="Map view"><button type="button" data-basemap="dated" aria-pressed="true">Satellite</button><button type="button" data-basemap="street" aria-pressed="false">Street map</button></div>
+<div class="mapUI zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button aria-label="Fit lake" id="fit">⛶</button></div>
+<div class="map-meta"><fieldset id="layerOptions"><legend class="visually-hidden">Map layers</legend></fieldset><span id="credit"></span></div><div id="noSatellite" hidden>No satellite imagery for this selection</div><div id="cloud" hidden></div></div><aside class="map-sidebar" id="mapSidebar" aria-label="Selected location details" tabindex="0"><section id="selection" aria-live="polite" aria-labelledby="selectionTitle"><h3 id="selectionTitle">Selected location</h3><p>Tap a map point for details.</p></section></aside></div><div class="timeline" id="timeline">
+<div class="flex timeline-title"><h2>Explore over time</h2><output id="selectedImage"></output></div>
+<form id="range" class="range">
+  <div class="flex timeline-presets" role="group" aria-label="Quick date ranges">
+    <button type="button" data-period="all">All data</button>
+    <button type="button" data-period="six">Last 6 months</button>
+  </div>
+  <label>From <select id="from" required></select></label>
+  <label>To <select id="to" required></select></label>
+  <button type="submit">Apply</button>
+</form>
+<p id="rangeError" role="alert" hidden>Choose a starting month on or before the ending month.</p>
+<p id="rangeSummary"></p>
+<div class="single-month">
+  <div class="flex month-header">
+    <div><h3 id="monthChartTitle"></h3><div id="monthWaterKey" class="chart-key" hidden><b style="--key:#1e7828">Estimated hyacinth</b><b style="--key:#3c96dc">Estimated open water</b></div><p id="monthChartSelected" aria-live="polite"></p></div>
+    <div class="flex month-navigation" role="group" aria-label="Browse the monthly chart">
+      <button type="button" id="earlierMonths">Earlier</button>
+      <button type="button" id="laterMonths">Later</button>
+    </div>
+  </div>
+  <div class="month-plot">
+    <div class="month-scale" aria-hidden="true"><span id="monthScaleMax"></span><span>0</span></div>
+    <div class="month-scroll" id="monthScroll">
+      <div id="monthBars" role="group" aria-label="Select a month"></div>
+    </div>
+  </div>
+</div>
+</div></div>
+<div class="grid" id="metrics"></div>
+<section id="insights"><h2>Lake insights</h2><p class="insights-archive">Bird records, satellite readings and KAPMI work across their full archives.</p><div class="grid" id="cards"></div></section>
+<section id="record"><h2>In the media</h2><div class="box" id="news"></div></section>
+<details id="sources"><summary>Sources</summary>
+<p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped lake boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species flagged for conservation are included in aggregate totals only. Their names and precise sighting locations are excluded from the site data.</p>
+<p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
+<p><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
+<p><b>KAPMI work.</b> The December 2026 project notes report 240 weekly work sessions and 347 volunteers. The activity log, dates, locations and quantities are simulated. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
+</details></main>
+<footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
+<script src="data.js"></script><script src="archive.js"></script><script src="app.js"></script></body></html>
