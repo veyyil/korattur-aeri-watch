@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id)
-const chapters = ['Birds','Water','KAPMI work','All together']
+const chapters = ['Birds','Water','KAPMI work','All together'].map(name=>t(name))
 const colors = ['#b63767','#196ba1','#26744e','#174b40']
 const tints = ['#fce9ef','#e2f3ff','#e2f4e8']
 const shapes = [
@@ -9,7 +9,7 @@ const shapes = [
 'M2 7l10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5']
 const icon = i => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[i]}"/></svg>`
 const style = i => `style="--ink:${colors[i]};--tint:${tints[i]}"`
-const dateLabel = date => new Date(date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+const dateLabel = date => new Date(date+'T12:00:00').toLocaleDateString(LOCALE,{day:'numeric',month:'short',year:'numeric'})
 const day = 86400000
 const dayIndex = date => Date.parse(date) / day
 const iso = index => new Date(index * day).toISOString().slice(0,10)
@@ -17,7 +17,8 @@ const archiveStart = '2014-07-12'
 const archiveEnd = '2026-12-17'
 const compact = date => +date.replaceAll('-', '')
 const fromCompact = date => String(date).replace(/^(....)(..)(..)$/, '$1-$2-$3')
-const monthLabel = month => new Date(month+'-01T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'})
+const monthLabel = month => new Date(month+'-01T12:00:00').toLocaleDateString(LOCALE,{month:'short',year:'numeric'})
+const monthShort = month => new Date(month+'-01T12:00:00').toLocaleDateString(LOCALE,{month:'short'}).slice(0,LANG==='ta'?5:3)
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
 const number = value => value.toLocaleString('en-IN')
 const latest = observations.at(-1)
@@ -82,7 +83,7 @@ function showSelection(title,html){
  if(matchMedia('(max-width: 740px)').matches)sidebar.scrollIntoView({block:'nearest'})
 }
 function clearSelection(){
- $('selection').innerHTML='<h3 id="selectionTitle">Selected location</h3><p>Tap a map point for details.</p>'
+ $('selection').innerHTML=`<h3 id="selectionTitle">${t('Selected location')}</h3><p>${t('Tap a map point for details.')}</p>`
  $('mapSidebar').scrollTop=0
 }
 function pin(x,y,options){
@@ -115,7 +116,7 @@ function topSpecies(totals,limit){
 }
 function speciesList(totals,limit){
  const top=topSpecies(totals,limit)
- return top.length?'<ol class="data-list">'+top.map(([id,n])=>`<li>${esc(birdNames[id])} · ${number(n)} sightings</li>`).join('')+'</ol>':'<p>No named species in this selection.</p>'
+ return top.length?'<ol class="data-list">'+top.map(([id,n])=>`<li>${esc(birdNames[id])} · ${t('{n} sightings',{n:number(n)})}</li>`).join('')+'</ol>':`<p>${t('No named species in this selection.')}</p>`
 }
 
 const ramps={
@@ -148,15 +149,15 @@ function inspect(event){
    }
   }
   const meaning=key==='ndvi'
-   ?best>=.4?'Dense surface plant cover':best>=.2?'Possible surface plant cover':'Low surface plant signal'
-   :best>.2?'Likely open water':best>0?'Possible open water':'Low open-water signal'
-  readings.push(`<p><b>${meaning}</b><small>Approximate ${key.toUpperCase()} from map colours · ${best}</small></p>`)
+   ?t(best>=.4?'Dense surface plant cover':best>=.2?'Possible surface plant cover':'Low surface plant signal')
+   :t(best>.2?'Likely open water':best>0?'Possible open water':'Low open-water signal')
+  readings.push(`<p><b>${meaning}</b><small>${t('Approximate {k} from map colours',{k:key.toUpperCase()})} · ${best}</small></p>`)
  }
  $('markers').querySelector('[aria-current]')?.removeAttribute('aria-current')
  const detail=readings.length
-  ?readings.join('')+`<small>Satellite reading from ${dateLabel(reading().date)}. Field verification can confirm plant species and water conditions.</small>`
-  :'<p>No readings at this point from the active layers. Tap a sighting or work marker, or turn on a water layer to inspect the imagery.</p>'
- showSelection('At this spot',detail)
+  ?readings.join('')+`<small>${t('Satellite reading from {d}. Field verification can confirm plant species and water conditions.',{d:dateLabel(reading().date)})}</small>`
+  :`<p>${t('No readings at this point from the active layers. Tap a sighting or work marker, or turn on a water layer to inspect the imagery.')}</p>`
+ showSelection(t('At this spot'),detail)
 }
 
 function inRange(item){return item.date>=start&&item.date<=end}
@@ -170,7 +171,7 @@ function subset(){
 }
 function sampleSubset(){return activities.filter(a=>a.date>=start&&a.date<=end)}
 function activityDetails(act){
- return `<small>${dateLabel(act.date)} · ${esc(act.location)}</small><p>${esc(act.note)}</p><p>${act.vol} volunteers · ${act.qty} ${esc(act.unit)}</p>${act.ph?`<img class="selection-photo" src="${esc(act.ph)}" alt="Illustrative activity photo" loading="lazy">`:''}`
+ return `<small>${dateLabel(act.date)} · ${esc(act.location)}</small><p>${esc(act.note)}</p><p>${t('{n} volunteers',{n:act.vol})} · ${act.qty} ${esc(act.unit)}</p>${act.ph?`<img class="selection-photo" src="${esc(act.ph)}" alt="${t('Illustrative activity photo')}" loading="lazy">`:''}`
 }
 function draw(records= subset(),work=sampleSubset()){
  const measured=reading()
@@ -185,7 +186,7 @@ function draw(records= subset(),work=sampleSubset()){
  $('noSatellite').hidden=!base.hidden
  $('credit').textContent=street?'© OpenStreetMap contributors':dated?'Sentinel-2 · '+dateLabel(pickedScene.date):''
  $('cloud').hidden=!pickedScene?.cloudy
- if(pickedScene?.cloudy)$('cloud').textContent='Clouds on '+dateLabel(pickedScene.date)+'. '+(measured?'Estimates from '+dateLabel(measured.date)+'.':'No earlier clear reading in this range.')
+ if(pickedScene?.cloudy)$('cloud').textContent=t('Clouds on {d}.',{d:dateLabel(pickedScene.date)})+' '+(measured?t('Estimates from {d}.',{d:dateLabel(measured.date)}):t('No earlier clear reading in this range.'))
  for(const [id,key,on] of [['vegetation','ndvi',layers[1]],['water','ndwi',layers[3]]]){
   $(id).hidden=!(on&&measured)
   if(!$(id).hidden)$(id).src=path+key+'.webp'
@@ -200,9 +201,9 @@ function draw(records= subset(),work=sampleSubset()){
    bySite.get(site).push(record)
   }
   for(const [site,list] of bySite){
-   pin(...xy(birdSites[site]),{label:number(list.length)+' bird sightings',kind:'Public bird sightings',color:colors[0],
+   pin(...xy(birdSites[site]),{label:t('{n} bird sightings',{n:number(list.length)}),kind:t('Public bird sightings'),color:colors[0],
       diameter:10+Math.log2(list.length+1)*4,
-      body:`<p>${number(list.length)} sightings · ${dateLabel(start)} to ${dateLabel(end)}</p>`+speciesList(tally(list),12)})
+      body:`<p>${t('{n} sightings · {a} to {b}',{n:number(list.length),a:dateLabel(start),b:dateLabel(end)})}</p>`+speciesList(tally(list),12)})
   }
  }
  if(layers[2]){
@@ -244,8 +245,7 @@ const archiveMonths=[]
 const monthOptions=[]
 for(let month=firstMonth;month<=lastMonth;month=shiftMonth(month,1)){
  archiveMonths.push(month)
- const [name,year]=monthLabel(month).split(" ")
- monthOptions.push(`<option value="${month}">${name.slice(0,3)} ${year.slice(2)}</option>`)
+ monthOptions.push(`<option value="${month}">${monthShort(month)} ${month.slice(2,4)}</option>`)
 }
 for(const id of ['from','to'])$(id).innerHTML=monthOptions.join('')
 for(const button of document.querySelectorAll('[data-period]')){
@@ -295,8 +295,8 @@ function waterHistory(){
  const x=d=>left+(dayIndex(d)-min)/(max-min)*(right-left)
  const y=v=>bottom-v/100*(bottom-top)
  const path=key=>observations.map((o,i)=>(i?'L':'M')+x(o.date)+' '+y(o[key])).join(' ')
- const points=observations.map(o=>`<circle cx="${x(o.date)}" cy="${y(o.veg)}" r="2" fill="#8a4388"><title>${dateLabel(o.date)} · ${o.veg}% estimated hyacinth</title></circle><circle cx="${x(o.date)}" cy="${y(o.water)}" r="2" fill="#196ba1"><title>${dateLabel(o.date)} · ${o.water}% open water</title></circle>`).join('')
- return `<svg class="plot" role="img" aria-label="Estimated hyacinth cover and open water across the full Sentinel-2 archive" viewBox="0 0 615 185">
+ const points=observations.map(o=>`<circle cx="${x(o.date)}" cy="${y(o.veg)}" r="2" fill="#8a4388"><title>${t('{d} · {v}% estimated hyacinth',{d:dateLabel(o.date),v:o.veg})}</title></circle><circle cx="${x(o.date)}" cy="${y(o.water)}" r="2" fill="#196ba1"><title>${t('{d} · {v}% open water',{d:dateLabel(o.date),v:o.water})}</title></circle>`).join('')
+ return `<svg class="plot" role="img" aria-label="${t('Estimated hyacinth cover and open water across the full Sentinel-2 archive')}" viewBox="0 0 615 185">
   ${[0,50,100].map(v=>`<path d="M${left} ${y(v)}H${right}" stroke="#c9d6d1"/><text x="1" y="${y(v)+4}">${v}%</text>`).join('')}
   <path d="${path('water')}" stroke="#196ba1" stroke-width="1.5" fill="none"/>
   <path d="${path('veg')}" stroke="#8a4388" stroke-width="1.5" fill="none"/>
@@ -319,26 +319,26 @@ for(const shot of observations){
 }
 function monthlyMeasure(stats){
  const workCount=[...stats.work.values()].reduce((total,count)=>total+count,0)
- if(chapter===0)return {segments:[[stats.birds.size,colors[0]]],description:stats.birds.size+' species recorded'}
+ if(chapter===0)return {segments:[[stats.birds.size,colors[0]]],description:t('{n} species recorded',{n:stats.birds.size})}
  if(chapter===1)return {
   segments:stats.scene?[[stats.scene.veg,layerOptions[1].color],[stats.scene.water,layerOptions[3].color]]:[],
-  description:stats.scene?`${stats.scene.veg}% estimated hyacinth cover · ${stats.scene.water}% estimated open water`:'No clear satellite image'
+  description:stats.scene?t('{v}% estimated hyacinth cover · {w}% estimated open water',{v:stats.scene.veg,w:stats.scene.water}):t('No clear satellite image')
  }
  if(chapter===2){
   const workTypes=[...stats.work].map(([type,count])=>`${workCategories.get(type).title}: ${count}`)
   return {
    segments:[...workCategories].map(([type,{color}])=>[stats.work.get(type)||0,color]),
-   description:`${workCount} activities${workTypes.length?' · '+workTypes.join(', '):''}`
+   description:`${t('{n} activities',{n:workCount})}${workTypes.length?' · '+workTypes.join(', '):''}`
   }
  }
  const available=[
-  [stats.birds.size>0,colors[0],'bird records'],
-  [Boolean(stats.scene),colors[1],'clear satellite imagery'],
-  [workCount>0,colors[2],'activity records']
+  [stats.birds.size>0,colors[0],t('bird records')],
+  [Boolean(stats.scene),colors[1],t('clear satellite imagery')],
+  [workCount>0,colors[2],t('activity records')]
  ].filter(([exists])=>exists)
  return {
   segments:available.map(([,color])=>[1,color]),
-  description:available.length?available.map(([, ,label])=>label).join(', '):'No records'
+  description:available.length?available.map(([, ,label])=>label).join(', '):t('No records')
  }
 }
 const monthScroll=$('monthScroll')
@@ -346,7 +346,7 @@ const monthBars=$('monthBars')
 let plottedChapter=-1
 let lastRange=''
 let monthlyValues=[]
-const chartNames=['Bird species recorded by month','Estimated hyacinth and open water by month','KAPMI activities by month','Data available by month']
+const chartNames=['Bird species recorded by month','Estimated hyacinth and open water by month','KAPMI activities by month','Data available by month'].map(name=>t(name))
 function renderMonthChart(from,to){
  const changed=plottedChapter!==chapter
  const rangeChanged=lastRange!==from+to
@@ -368,7 +368,7 @@ function renderMonthChart(from,to){
    const jan=month.endsWith('-01')
    const segments=monthlyValues[i].segments.filter(([count])=>chapter===1||count>0).map(([count,color])=>
     `<span class="month-segment" style="--size:${100*count/max}%;--bar:${color}"></span>`).join('')
-   return `<button type="button" class="month-bar ${jan?'is-january':''}" data-index="${i}" title="${esc(date+' · '+description)}" aria-label="${esc(date+' · '+description)}" aria-pressed="false" tabindex="-1"><span class="month-plot-area" aria-hidden="true">${segments}</span><span class="month-axis-label" aria-hidden="true">${date.slice(0,3)}<small>${jan||i===0?month.slice(0,4):month.slice(2,4)}</small></span></button>`
+   return `<button type="button" class="month-bar ${jan?'is-january':''}" data-index="${i}" title="${esc(date+' · '+description)}" aria-label="${esc(date+' · '+description)}" aria-pressed="false" tabindex="-1"><span class="month-plot-area" aria-hidden="true">${segments}</span><span class="month-axis-label" aria-hidden="true">${monthShort(month)}<small>${jan||i===0?month.slice(0,4):month.slice(2,4)}</small></span></button>`
   }).join('')
   monthScroll.scrollLeft=oldScroll
  }
@@ -391,7 +391,7 @@ function renderMonthChart(from,to){
  }
  $('monthChartSelected').textContent=active>=0
   ?monthLabel(from)+' · '+monthlyValues[active].description
-  :'Scroll through the months and select a bar.'
+  :t('Scroll through the months and select a bar.')
  updateMonthNavigation()
 }
 function updateMonthNavigation(){
@@ -427,12 +427,12 @@ function drawTimeline(){
  renderMonthChart(from,to)
  document.querySelector('[data-period="all"]').setAttribute('aria-pressed',String(from===firstMonth&&to===lastMonth))
  document.querySelector('[data-period="six"]').setAttribute('aria-pressed',String(from===lastSixMonths&&to===lastMonth))
- $('selectedImage').textContent=pickedScene?'Satellite image · '+dateLabel(pickedScene.date):'No satellite image'
- $('rangeSummary').textContent=(from===to?monthLabel(from):monthLabel(from)+' to '+monthLabel(to))+
-  (pickedScene?.cloudy?' · Cloudy image':pickedScene?' · Clearest available image':' · No imagery in range')
+ $('selectedImage').textContent=pickedScene?t('Satellite image · {d}',{d:dateLabel(pickedScene.date)}):t('No satellite image')
+ $('rangeSummary').textContent=(from===to?monthLabel(from):t('{a} to {b}',{a:monthLabel(from),b:monthLabel(to)}))+
+  t(pickedScene?.cloudy?' · Cloudy image':pickedScene?' · Clearest available image':' · No imagery in range')
 }
 const allTotals=tally(birdRecords)
-$('sourceBirdCount').textContent=`${number(birdRecords.length)} sightings across ${allTotals.size} species`
+$('sourceBirdCount').textContent=t('{n} sightings across {m} species',{n:number(birdRecords.length),m:allTotals.size})
 const waterbirdPattern=/heron|egret|cormorant|sandpiper|waterhen|duck|pintail|openbill|darter|tern|coot|moorhen|stilt|jacana|stork|flamingo|spoonbill|ibis|swamphen|avocet|shoveler|garganey|grebe|^(Anas|Calidris|Charadrius|Chlidonias|Chroicocephalus|Gallicrex|Gallinago|Gelochelidon|Glareola|Mareca|Nettapus|Pluvialis|Porzana|Rostratula|Sterna|Sternula|Thalasseus|Tringa|Vanellus) /i
 const birdYearly=(records)=>{
  const buckets=new Map()
@@ -451,19 +451,19 @@ function birdEvidence(records,totals){
  const winter=counts[11]+counts[0]+counts[1], summer=counts[5]+counts[6]+counts[7]
  const buckets=birdYearly(records)
  const peak=Math.max(1,...[...buckets.values()].map(list=>list.length))
- return `<p><b>${waterbirds}</b> identified waterbird species · <b>${flagged}</b> flagged species across the archive</p>
- <p>Dec–Feb records: ${number(winter)}. Jun–Aug records: ${number(summer)}. Seasonal totals reflect both birds and observation effort.</p>
- <div class="insight-detail bird-evidence-grid"><div><h4>Most recorded species</h4>${speciesList(totals,6)}</div>
- <div><h4>Annual sightings</h4><div class="bird-bars">${[...buckets].sort(([a],[b])=>a.localeCompare(b)).map(([year,list])=>`<div class="year-bar" role="img" style="--bar:${list.length/peak*100}%" title="${year} · ${number(list.length)} sightings" aria-label="${year}, ${number(list.length)} sightings"><span>${year.slice(2)}</span></div>`).join('')}</div>
- </div></div><small>Waterbird groups use species names in the archive.</small>`
+ return `<p><b>${waterbirds}</b> ${t('identified waterbird species')} · <b>${flagged}</b> ${t('flagged species across the archive')}</p>
+ <p>${t('Dec–Feb records: {w}. Jun–Aug records: {s}. Seasonal totals reflect both birds and observation effort.',{w:number(winter),s:number(summer)})}</p>
+ <div class="insight-detail bird-evidence-grid"><div><h4>${t('Most recorded species')}</h4>${speciesList(totals,6)}</div>
+ <div><h4>${t('Annual sightings')}</h4><div class="bird-bars">${[...buckets].sort(([a],[b])=>a.localeCompare(b)).map(([year,list])=>`<div class="year-bar" role="img" style="--bar:${list.length/peak*100}%" title="${t('{y} · {n} sightings',{y:year,n:number(list.length)})}" aria-label="${t('{y}, {n} sightings',{y:year,n:number(list.length)})}"><span>${year.slice(2)}</span></div>`).join('')}</div>
+ </div></div><small>${t('Waterbird groups use species names in the archive.')}</small>`
 }
 function readingsTable(){
- return `<div class="insight-detail"><h4>Annual averages and murkiness</h4>
- <table class="year-water"><thead><tr><th>Year</th><th>Est. cover %</th><th>Open water %</th><th>Murkiness index</th></tr></thead><tbody>
+ return `<div class="insight-detail"><h4>${t('Annual averages and murkiness')}</h4>
+ <table class="year-water"><thead><tr><th>${t('Year')}</th><th>${t('Est. cover %')}</th><th>${t('Open water %')}</th><th>${t('Murkiness index')}</th></tr></thead><tbody>
  ${years.slice(3).map(year=>{
    const rows=observations.filter(r=>r.date.startsWith(year))
    return `<tr><td>${year}</td><td>${meanText(rows,'veg',10)}</td><td>${meanText(rows,'water',10)}</td><td>${meanText(rows,'ndti',1000)}</td></tr>`
- }).join('')}</tbody></table><small>Means of clear archive observations, with ellipses for continuing decimals. Murkiness is the archive’s satellite NDTI proxy.</small></div>`
+ }).join('')}</tbody></table><small>${t('Means of clear archive observations, with ellipses for continuing decimals. Murkiness is the archive’s satellite NDTI proxy.')}</small></div>`
 }
 function render(){
  const shot=reading()
@@ -477,10 +477,10 @@ function render(){
  <div><div class="label accent">${label}</div><div class="overview-metric"><span class="count accent">${value}</span><h3>${title}</h3></div></div>
  <div class="overview-copy">${copy}</div></div>`
  const bodies=[
-  overview('Bird diversity',totals.size,'Bird species recorded',`<p>${number(records.length)} sightings from ${dateLabel(start)} to ${dateLabel(end)}. ${plottedThrough?'Latest bird record '+plottedThrough+'. ':''}Tap a pink circle for sightings at that spot.</p><a href="https://ebird.org/hotspot/L4991476">View on eBird</a>`),
-  shot?overview('Water & habitat',shot.veg+'%','Water hyacinth cover estimate',`<p>Open water covered ${shot.water}% of the study area, or about ${acres} acres, on ${dateLabel(shot.date)}. Tap a highlighted spot for its reading.</p><small>Sewage can fuel plant growth. The estimate covers surface plants. Compare similar seasons and verify species in the field.</small>`):'<div class="copy"><h3>Water & habitat</h3><p>No clear observation in the selected period.</p></div>',
-  overview('Community action',240,'Weeks of volunteer work',`<p>347 volunteers · weekly work since 2022 · project notes, Dec 2026</p><p><b>${work.length} activities in this period.</b> Tap a work marker or photo for details.</p><small class="activity-note"><b>Activity records are simulated.</b></small>`),
-  '<div class="copy"><h3>All together</h3><div class="overview-copy"><p>Choose map layers to explore birds, water and KAPMI work in the same period.</p><small class="activity-note"><b>Activity records are simulated.</b></small></div></div>'
+  overview(t('Bird diversity'),totals.size,t('Bird species recorded'),`<p>${t('{n} sightings from {a} to {b}.',{n:number(records.length),a:dateLabel(start),b:dateLabel(end)})} ${plottedThrough?t('Latest bird record {d}.',{d:plottedThrough})+' ':''}${t('Tap a pink circle for sightings at that spot.')}</p><a href="https://ebird.org/hotspot/L4991476">${t('View on eBird')}</a>`),
+  shot?overview(t('Water & habitat'),shot.veg+'%',t('Water hyacinth cover estimate'),`<p>${t('Open water covered {w}% of the study area, or about {a} acres, on {d}. Tap a highlighted spot for its reading.',{w:shot.water,a:acres,d:dateLabel(shot.date)})}</p><small>${t('Sewage can fuel plant growth. The estimate covers surface plants. Compare similar seasons and verify species in the field.')}</small>`):`<div class="copy"><h3>${t('Water & habitat')}</h3><p>${t('No clear observation in the selected period.')}</p></div>`,
+  overview(t('Community action'),240,t('Weeks of volunteer work'),`<p>${t('347 volunteers · weekly work since 2022 · project notes, Dec 2026')}</p><p><b>${t('{n} activities in this period.',{n:work.length})}</b> ${t('Tap a work marker or photo for details.')}</p><small class="activity-note"><b>${t('Activity records are simulated.')}</b></small>`),
+  `<div class="copy"><h3>${t('All together')}</h3><div class="overview-copy"><p>${t('Choose map layers to explore birds, water and KAPMI work in the same period.')}</p><small class="activity-note"><b>${t('Activity records are simulated.')}</b></small></div></div>`
  ]
  story.innerHTML=bodies[chapter]
  for(const label of $('layerOptions').querySelectorAll('label[data-layer-row]')){
@@ -490,18 +490,18 @@ function render(){
  }
  $('workLegend').hidden=chapter!==2
  updateBasemapButtons()
- $('metrics').innerHTML=[[allTotals.size,'bird species',number(birdRecords.length)+' sightings · 2014–2026'],[latest.veg+'%','estimated water hyacinth',dateLabel(latest.date)],['240','weeks of volunteer work','Through Dec 2026']].map(([n,name,date],i)=>`<button class="metric ${i===chapter?'selected':''}" ${style(i)} data-go="${i}"><span class="bubble">${icon(i)}</span><span><strong class="accent">${n}</strong> ${name}<small>${date}</small></span></button>`).join('')
+ $('metrics').innerHTML=[[allTotals.size,t('bird species'),t('{n} sightings · 2014–2026',{n:number(birdRecords.length)})],[latest.veg+'%',t('estimated water hyacinth'),dateLabel(latest.date)],['240',t('weeks of volunteer work'),t('Through Dec 2026')]].map(([n,name,date],i)=>`<button class="metric ${i===chapter?'selected':''}" ${style(i)} data-go="${i}"><span class="bubble">${icon(i)}</span><span><strong class="accent">${n}</strong> ${name}<small>${date}</small></span></button>`).join('')
  clearSelection()
  draw(records,work)
  drawTimeline()
 }
 const layerMarkup=layerOptions.map(({name,color},i)=>
- `<label data-layer-row="${i}" style="--layer:${color}"><input type="checkbox" data-layer="${i}"><span class="layer-swatch" aria-hidden="true"></span>${name}</label>`)
+ `<label data-layer-row="${i}" style="--layer:${color}"><input type="checkbox" data-layer="${i}"><span class="layer-swatch" aria-hidden="true"></span>${t(name)}</label>`)
 const categoryMarkup=[...workCategories].map(([type,{title,color}])=>
  `<label class="category-layer" style="--layer:${color}"><input type="checkbox" data-work-type="${type}" checked><span class="layer-swatch" aria-hidden="true"></span>${esc(title)}</label>`).join('')
 $('layerOptions').insertAdjacentHTML('beforeend',
- [layerMarkup[0],layerMarkup[1],layerMarkup[3],layerMarkup[2],`<details id="workLegend" open><summary>Work types</summary>${categoryMarkup}</details>`,layerMarkup[4]].join('')+
- '<label data-boundary style="--layer:#a2ffe0"><input type="checkbox" id="boundaryToggle" checked><span class="layer-swatch" aria-hidden="true"></span>Lake boundary</label>')
+ [layerMarkup[0],layerMarkup[1],layerMarkup[3],layerMarkup[2],`<details id="workLegend" open><summary>${t('Work types')}</summary>${categoryMarkup}</details>`,layerMarkup[4]].join('')+
+ '<label data-boundary style="--layer:#a2ffe0"><input type="checkbox" id="boundaryToggle" checked><span class="layer-swatch" aria-hidden="true"></span>'+t('Lake boundary')+'</label>')
 $('layerOptions').onchange=event=>{
  if(event.target.id==='boundaryToggle'){
   boundaryVisible=event.target.checked
@@ -528,17 +528,17 @@ for(const activity of activities){
  activitiesByType.set(activity.title,(activitiesByType.get(activity.title)||0)+1)
 }
 const activitySummary=[...activitiesByType].sort((a,b)=>b[1]-a[1]).map(([name,count])=>
- `<span class="archive-line">${esc(name)} <small>${number(count)} activities</small></span>`).join('')
+ `<span class="archive-line">${esc(name)} <small>${t('{n} activities',{n:number(count)})}</small></span>`).join('')
 $('cards').innerHTML=[
- ['A case for sanctuary status',`<p><b>${number(birdRecords.length)}</b> sightings across <b>${allTotals.size}</b> species.</p>`+birdEvidence(birdRecords,allTotals),'Public bird archive · 2014–2026'],
- ['Changes in habitat',`<div class="chart-key"><b style="--key:#8a4388">Estimated hyacinth</b><b style="--key:#196ba1">Open water</b></div>${waterHistory()}${readingsTable()}`,'Sentinel-2 · 145 usable observations'],
- ['KAPMI volunteer work',`<p><b>240</b> weeks of volunteer work and <b>347</b> volunteers, according to the December 2026 project notes.</p><p><b>Activity records</b> · ${number(activities.length)} activities</p>${activitySummary}<small class="activity-note"><b>Activity records are simulated.</b></small>`,'KAPMI volunteer programme']
+ [t('A case for sanctuary status'),`<p>${t('{n} sightings across {m} species.',{n:'<b>'+number(birdRecords.length)+'</b>',m:'<b>'+allTotals.size+'</b>'})}</p>`+birdEvidence(birdRecords,allTotals),t('Public bird archive · 2014–2026')],
+ [t('Changes in habitat'),`<div class="chart-key"><b style="--key:#8a4388">${t('Estimated hyacinth')}</b><b style="--key:#196ba1">${t('Open water')}</b></div>${waterHistory()}${readingsTable()}`,t('Sentinel-2 · 145 usable observations')],
+ [t('KAPMI volunteer work'),`<p>${t('{w} weeks of volunteer work and {v} volunteers, according to the December 2026 project notes.',{w:'<b>240</b>',v:'<b>347</b>'})}</p><p><b>${t('Activity records')}</b> · ${t('{n} activities',{n:number(activities.length)})}</p>${activitySummary}<small class="activity-note"><b>${t('Activity records are simulated.')}</b></small>`,t('KAPMI volunteer programme')]
 ].map(([title,body,source],i)=>`<article ${style(i)}><div class="insight-overview"><h3 class="accent">${icon(i)} ${title}</h3><small>${source}</small></div><div class="insight-content">${body}</div></article>`).join('')
 
 const combinedNews=[
  ...news,
- ['The Times of India','Migration and pressures on Korattur Lake','https://timesofindia.indiatimes.com/city/chennai/mayday-for-winged-migrants/articleshow/120390673.cms'],
- ['The Times of India · 2022','Water hyacinth and flood risk at Korattur Lake','https://timesofindia.indiatimes.com/city/chennai/water-hyacinth-chokes-korattur-lake-poses-threat-of-flooding/articleshow/94954044.cms']
+ ['The Times of India',t('Migration and pressures on Korattur Lake'),'https://timesofindia.indiatimes.com/city/chennai/mayday-for-winged-migrants/articleshow/120390673.cms'],
+ ['The Times of India · 2022',t('Water hyacinth and flood risk at Korattur Lake'),'https://timesofindia.indiatimes.com/city/chennai/water-hyacinth-chokes-korattur-lake-poses-threat-of-flooding/articleshow/94954044.cms']
 ]
 $('news').innerHTML=combinedNews.map(([source,title,url])=>`<a href="${esc(url)}">${esc(title)}<small>${esc(source)}</small></a>`).join('')
 render()

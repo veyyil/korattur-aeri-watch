@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Korattur Lake Watch | Towards a Bird Sanctuary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
 <meta name="description" content="Explore bird sightings, satellite imagery and KAPMI’s work towards bird sanctuary status for Korattur Lake.">
 <link rel="canonical" href="https://veyyil.github.io/koratur-lake-watch/">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
@@ -216,34 +217,44 @@ button:disabled{opacity:.45;cursor:default}
 #workLegend summary{gap:6px;padding:2px 0;font-size:inherit}
 #workLegend summary::after{font-size:13px;line-height:1}
 #workLegend label{padding-left:3px}
+.lang-toggle{flex:none;padding:7px 14px;border-radius:999px;border:1.5px solid #ffffffaa;background:transparent;color:#fff;font:700 14px "Noto Sans Tamil",Arial,sans-serif}
+.lang-toggle:hover{background:#ffffff1f;filter:none}
+html[lang=ta] body,html[lang=ta] button,html[lang=ta] select,html[lang=ta] input,html[lang=ta] .label{font-family:"Noto Sans Tamil",Arial,sans-serif}
+html[lang=ta] h1,html[lang=ta] h2{font-family:"Noto Sans Tamil",Georgia,serif;font-weight:700;letter-spacing:0}
+html[lang=ta] h1{font-size:clamp(30px,3.6vw,50px)}html[lang=ta] h2{font-size:28px}
+html[lang=ta] .count{font-family:Georgia,serif}
+html[lang=ta] .label{letter-spacing:.3px}
+html[lang=ta] .month-bar{width:40px}
+html[lang=ta] .month-axis-label{font-size:10px}
+@media(max-width:740px){html[lang=ta] nav a.brand span{display:none}html[lang=ta] #range{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content}html[lang=ta] .timeline-presets{grid-column:1/-1}html[lang=ta] #range label{font-size:12px}.lang-toggle{padding:5px 10px;font-size:12px}html[lang=ta] .tabs button{font-size:11px}html[lang=ta] h1{font-size:28px}html[lang=ta] h2{font-size:22px}html[lang=ta] .month-bar{width:38px}}
 </style></head>
-<body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Lake map</a><a href="#insights">Insights</a><a href="#record">In the media</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
-<main><h1>Korattur Lake Watch</h1>
-<p class="goal">Towards making Korattur Lake a bird sanctuary.</p>
+<body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span data-i18n="brand">Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore" data-i18n="navMap">Lake map</a><a href="#insights" data-i18n="navInsights">Insights</a><a href="#record" data-i18n="navMedia">In the media</a><a href="#sources" onclick="document.getElementById('sources').open=true" data-i18n="navSources">Sources</a><button type="button" id="langToggle" class="lang-toggle" lang="ta">தமிழ்</button></nav></header>
+<main><h1 data-i18n="h1">Korattur Lake Watch</h1>
+<p class="goal" data-i18n="goal">Towards making Korattur Lake a bird sanctuary.</p>
 <div class="tabs" id="explore"></div>
 <div class="frame"><div id="story" class="chapter-overview"></div><div class="layout"><div id="map" aria-label="Interactive map of Korattur Lake">
 <div id="world"><img id="base" alt="Korattur Lake"><img id="water" alt=""><img id="vegetation" alt=""><svg id="outline" viewBox="0 0 1568 1500"><polygon fill="#33a58c12" stroke="#a2ffe0" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div></div>
-<div class="mapUI tools" id="basemaps" role="group" aria-label="Map view"><button type="button" data-basemap="dated" aria-pressed="true">Satellite</button><button type="button" data-basemap="street" aria-pressed="false">Street map</button></div>
+<div class="mapUI tools" id="basemaps" role="group" aria-label="Map view"><button type="button" data-basemap="dated" aria-pressed="true" data-i18n="satellite">Satellite</button><button type="button" data-basemap="street" aria-pressed="false" data-i18n="street">Street map</button></div>
 <div class="mapUI zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button aria-label="Fit lake" id="fit">⛶</button></div>
-<div class="map-meta"><fieldset id="layerOptions"><legend class="visually-hidden">Map layers</legend></fieldset><span id="credit"></span></div><div id="noSatellite" hidden>No satellite imagery for this selection</div><div id="cloud" hidden></div></div><aside class="map-sidebar" id="mapSidebar" aria-label="Selected location details" tabindex="0"><section id="selection" aria-live="polite" aria-labelledby="selectionTitle"><h3 id="selectionTitle">Selected location</h3><p>Tap a map point for details.</p></section></aside></div><div class="timeline" id="timeline">
-<div class="flex timeline-title"><h2>Explore over time</h2><output id="selectedImage"></output></div>
+<div class="map-meta"><fieldset id="layerOptions"><legend class="visually-hidden" data-i18n="layers">Map layers</legend></fieldset><span id="credit"></span></div><div id="noSatellite" hidden data-i18n="noSatellite">No satellite imagery for this selection</div><div id="cloud" hidden></div></div><aside class="map-sidebar" id="mapSidebar" aria-label="Selected location details" tabindex="0"><section id="selection" aria-live="polite" aria-labelledby="selectionTitle"><h3 id="selectionTitle" data-i18n="selTitle">Selected location</h3><p data-i18n="selHint">Tap a map point for details.</p></section></aside></div><div class="timeline" id="timeline">
+<div class="flex timeline-title"><h2 data-i18n="overTime">Explore over time</h2><output id="selectedImage"></output></div>
 <form id="range" class="range">
   <div class="flex timeline-presets" role="group" aria-label="Quick date ranges">
-    <button type="button" data-period="all">All data</button>
-    <button type="button" data-period="six">Last 6 months</button>
+    <button type="button" data-period="all" data-i18n="allData">All data</button>
+    <button type="button" data-period="six" data-i18n="six">Last 6 months</button>
   </div>
-  <label>From <select id="from" required></select></label>
-  <label>To <select id="to" required></select></label>
-  <button type="submit">Apply</button>
+  <label><span data-i18n="from">From</span> <select id="from" required></select></label>
+  <label><span data-i18n="to">To</span> <select id="to" required></select></label>
+  <button type="submit" data-i18n="apply">Apply</button>
 </form>
-<p id="rangeError" role="alert" hidden>Choose a starting month on or before the ending month.</p>
+<p id="rangeError" role="alert" hidden data-i18n="rangeError">Choose a starting month on or before the ending month.</p>
 <p id="rangeSummary"></p>
 <div class="single-month">
   <div class="flex month-header">
-    <div><h3 id="monthChartTitle"></h3><div id="monthWaterKey" class="chart-key" hidden><b style="--key:#1e7828">Estimated hyacinth</b><b style="--key:#3c96dc">Estimated open water</b></div><p id="monthChartSelected" aria-live="polite"></p></div>
+    <div><h3 id="monthChartTitle"></h3><div id="monthWaterKey" class="chart-key" hidden><b style="--key:#1e7828" data-i18n="keyHyacinth">Estimated hyacinth</b><b style="--key:#3c96dc" data-i18n="keyWater">Estimated open water</b></div><p id="monthChartSelected" aria-live="polite"></p></div>
     <div class="flex month-navigation" role="group" aria-label="Browse the monthly chart">
-      <button type="button" id="earlierMonths">Earlier</button>
-      <button type="button" id="laterMonths">Later</button>
+      <button type="button" id="earlierMonths" data-i18n="earlier">Earlier</button>
+      <button type="button" id="laterMonths" data-i18n="later">Later</button>
     </div>
   </div>
   <div class="month-plot">
@@ -255,14 +266,14 @@ button:disabled{opacity:.45;cursor:default}
 </div>
 </div></div>
 <div class="grid" id="metrics"></div>
-<section id="insights"><h2>Lake insights</h2><p class="insights-archive">Bird records, satellite readings and KAPMI work across their full archives.</p><div class="grid" id="cards"></div></section>
-<section id="record"><h2>In the media</h2><div class="box" id="news"></div></section>
-<details id="sources"><summary>Sources</summary>
-<p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped lake boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species flagged for conservation are included in aggregate totals only. Their names and precise sighting locations are excluded from the site data.</p>
-<p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
-<p><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
-<p><b>KAPMI work.</b> The December 2026 project notes report 240 weekly work sessions and 347 volunteers. The activity log, dates, locations and quantities are simulated. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
-<p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
+<section id="insights"><h2 data-i18n="insights">Lake insights</h2><p class="insights-archive" data-i18n="insightsSub">Bird records, satellite readings and KAPMI work across their full archives.</p><div class="grid" id="cards"></div></section>
+<section id="record"><h2 data-i18n="media">In the media</h2><div class="box" id="news"></div></section>
+<details id="sources"><summary data-i18n="sources">Sources</summary>
+<p data-i18n="srcBirds"><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped lake boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species flagged for conservation are included in aggregate totals only. Their names and precise sighting locations are excluded from the site data.</p>
+<p data-i18n="srcWater"><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
+<p data-i18n="srcMaps"><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
+<p data-i18n="srcWork"><b>KAPMI work.</b> The December 2026 project notes report 240 weekly work sessions and 347 volunteers. The activity log, dates, locations and quantities are simulated. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
+<p data-i18n="srcThumb"><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
-<footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
-<script src="data.js"></script><script src="archive.js"></script><script src="app.js"></script></body></html>
+<footer class="site-footer"><div data-i18n="builtBy">Built by <strong>Reckoning River</strong></div></footer>
+<script src="data.js"></script><script src="archive.js"></script><script src="i18n.js"></script><script src="app.js"></script></body></html>
