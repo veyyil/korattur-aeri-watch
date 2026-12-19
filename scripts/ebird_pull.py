@@ -90,6 +90,10 @@ def main():
 
     info = get('ref/hotspot/info/' + HOTSPOT)
     regions = [info['subnational2Code']] if info.get('subnational2Code') else [info['subnational1Code']]
+    # the lake sits on the Tiruvallur / Chennai district line, so read both districts
+    for r in get('ref/region/list/subnational2/' + info['subnational1Code']) or []:
+        if 'chennai' in r.get('name', '').lower() and r['code'] not in regions:
+            regions.append(r['code'])
     print('regions', regions, 'from', day, 'to', today)
 
     taxa = {t['speciesCode']: t for t in get('ref/taxonomy/ebird', fmt='json', locale='en_IN')}
