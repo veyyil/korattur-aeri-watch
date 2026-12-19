@@ -285,6 +285,7 @@ function exactDecimal(numerator,denominator){
  return sign+integer+(digits?'.'+digits:'')+(rest?'…':'')
 }
 function meanText(items,key,scale){
+ items=items.filter(item=>typeof item[key]==='number')
  if(!items.length)return '—'
  const sum=items.reduce((total,item)=>total+Math.round(item[key]*scale),0)
  return exactDecimal(sum,items.length*scale)
