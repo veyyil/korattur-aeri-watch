@@ -138,7 +138,7 @@ def main():
     data = {'through': today.isoformat(), 'sites': [list(s) for s in sites], 'species': [list(s) for s in species],
             'records': [list(r) for r in sorted(records, key=lambda r: (r[1], r[0], r[2]))], 'checklists': sorted(done)}
     with open(OUT, 'w', encoding='utf-8') as f:
-        f.write('// eBird checklists at Korattur Lake, written by scripts/ebird_pull.py. Data: eBird (ebird.org), Cornell Lab of Ornithology.\n')
+        f.write('// eBird checklists at Korattur Aeri, written by scripts/ebird_pull.py. Data: eBird (ebird.org), Cornell Lab of Ornithology.\n')
         f.write('const ebirdData=' + json.dumps(data, separators=(',', ':'), ensure_ascii=False) + ';\n')
         f.write(MERGE)
     print(f"{len(done)} checklists, {len(records)} records, {len(species)} species, {len(sites)} sites")

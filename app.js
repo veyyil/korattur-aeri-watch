@@ -502,7 +502,7 @@ const categoryMarkup=[...workCategories].map(([type,{title,color}])=>
  `<label class="category-layer" style="--layer:${color}"><input type="checkbox" data-work-type="${type}" checked><span class="layer-swatch" aria-hidden="true"></span>${esc(title)}</label>`).join('')
 $('layerOptions').insertAdjacentHTML('beforeend',
  [layerMarkup[0],layerMarkup[1],layerMarkup[3],layerMarkup[2],`<details id="workLegend" open><summary>Work types</summary>${categoryMarkup}</details>`,layerMarkup[4]].join('')+
- '<label data-boundary style="--layer:#a2ffe0"><input type="checkbox" id="boundaryToggle" checked><span class="layer-swatch" aria-hidden="true"></span>Lake boundary</label>')
+ '<label data-boundary style="--layer:#a2ffe0"><input type="checkbox" id="boundaryToggle" checked><span class="layer-swatch" aria-hidden="true"></span>Aeri boundary</label>')
 $('layerOptions').onchange=event=>{
  if(event.target.id==='boundaryToggle'){
   boundaryVisible=event.target.checked
