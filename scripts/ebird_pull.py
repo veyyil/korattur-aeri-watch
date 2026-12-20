@@ -149,16 +149,19 @@ def main():
 
 # Adds the eBird records to the site's bird data, skipping any species-day GBIF already has.
 MERGE = r"""(()=>{
- const norm=n=>String(n).toLowerCase().replace(/gray/g,'grey').replace(/[^a-z]/g,'')
+ const norm=n=>String(n).toLowerCase().replace(/\s*\(.*?\)/g,'').replace(/gray/g,'grey').replace(/[^a-z]/g,'')
+ // eBird names that differ from the names already on the site
+ const alias={eurasianmoorhen:'commonmoorhen',indianpiedstarling:'indianpiedmyna',asiangreenbeeeater:'greenbeeeater',argyaaffinis:'turdoidesaffinis',copsychusfulicatus:'saxicoloidesfulicatus',hierococcyxvarius:'cuculusvarius',currucacurruca:'sylviacurruca'}
  const byName=new Map()
  birdNames.forEach((n,i)=>{if(n)byName.set(norm(n),i)})
  const seen=new Set(birdRecords.map(r=>r[1]+'|'+r[2]))
  let nextSite=Math.max(-1,...Object.keys(birdSites).map(Number))+1
  const siteIds=ebirdData.sites.map(p=>{const id=nextSite++;birdSites[id]=p;return id})
  const speciesIds=ebirdData.species.map(([name,sci])=>{
-  const hit=name&&(byName.get(norm(name))??byName.get(norm(sci)))
+  const key=norm(name||''),skey=norm(sci)
+  const hit=name&&(byName.get(key)??byName.get(alias[key])??byName.get(skey)??byName.get(alias[skey]))
   if(hit!==undefined&&hit!==null)return hit
-  birdNames.push(name||null)
+  birdNames.push(name?String(name).replace(/\s*\(.*?\)/g,''):null)
   const id=birdNames.length-1
   if(name)byName.set(norm(name),id)
   return id
