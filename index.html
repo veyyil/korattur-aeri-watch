@@ -212,6 +212,8 @@ button:disabled{opacity:.45;cursor:default}
 #monthBars.is-paired .month-segment{flex:1}
 .selection-photo{max-width:min(250px,100%)}
 
+#wildLegend{margin:0;padding:0;border:0;border-radius:0;background:transparent}#wildLegend summary{gap:6px;padding:2px 0;font-size:inherit}#wildLegend label{padding-left:3px}
+.wild-chip{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--ink);color:#fff;font-size:12px;font-weight:600}.wild-list li::marker{color:var(--ink)}
 #workLegend{margin:0;padding:0;border:0;border-radius:0;background:transparent}
 #workLegend summary{gap:6px;padding:2px 0;font-size:inherit}
 #workLegend summary::after{font-size:13px;line-height:1}
@@ -258,6 +260,7 @@ button:disabled{opacity:.45;cursor:default}
 <section id="insights"><h2>Aeri insights</h2><p class="insights-archive">Bird records, satellite readings and KAPMI work across their full archives.</p><div class="grid" id="cards"></div></section>
 <section id="record"><h2>In the media</h2><div class="box" id="news"></div></section>
 <details id="sources"><summary>Sources</summary>
+<p><b>Other wildlife.</b> Butterflies, dragonflies, reptiles, plants and more come from iNaturalist records that its community has confirmed, read through GBIF and updated on the 1st of every month. Each dot is one record, coloured by group. Threatened species are left off the map. Photos belong to their observers.</p>
 <p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped Aeri boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species flagged for conservation are included in aggregate totals only. Their names and precise sighting locations are excluded from the site data. From 2026, sightings also come straight from eBird checklists logged at the Aeri, updated on the 1st of every month. Data: eBird, Cornell Lab of Ornithology.</p>
 <p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
 <p><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
@@ -265,4 +268,4 @@ button:disabled{opacity:.45;cursor:default}
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
-<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js"></script></body></html>
+<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="wildlife.js"></script><script src="app.js"></script></body></html>

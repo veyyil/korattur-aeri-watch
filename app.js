@@ -26,14 +26,18 @@ const clearest = readings => readings.reduce(clearer,null)
 const bestArchive = clearest(observations)
 const scenes = [...observations, ...cloudyScenes.map(scene=>({...scene,cloudy:true}))].sort((a,b)=>a.date.localeCompare(b.date))
 const years = Array.from({length:13}, (_,i)=>String(2014+i))
-const defaults = [[true,false,false,false,false],[false,true,false,false,false],[false,false,true,false,true],[true,true,true,false,false]]
+const defaults = [[true,false,false,false,false,true],[false,true,false,false,false,false],[false,false,true,false,true,false],[true,true,true,false,false,true]]
 const layerOptions=[
  {name:'Bird sightings',color:colors[0],chapters:[0,3]},
  {name:'Hyacinth estimate',color:'#1e7828',chapters:[1,3]},
  {name:'Simulated work',color:colors[2],chapters:[3]},
  {name:'Open water',color:'#3c96dc',chapters:[0,1,3]},
- {name:'Work photos',color:colors[2],chapters:[2]}
+ {name:'Work photos',color:colors[2],chapters:[2]},
+ {name:'Other wildlife',color:'#e07b00',chapters:[0,3]}
 ]
+const wildGroups=wildlife.groups
+const visibleWildGroups=new Set(wildGroups.map((_,i)=>i))
+const wildCentre=boundary.reduce((a,p)=>[a[0]+p[0]/boundary.length,a[1]+p[1]/boundary.length],[0,0])
 const workCategories=new Map(activities.map(({k,title,color})=>[k,{title,color}]))
 const visibleWorkCategories=new Set(workCategories.keys())
 let boundaryVisible=true
@@ -168,6 +172,19 @@ function subset(){
  const low=compact(start), high=compact(end)
  return birdRecords.filter(([,date])=>date>=low&&date<=high)
 }
+function wildName(i){const [common,sci]=wildlife.names[i];return common||sci}
+function wildDate(d){return dateLabel(d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6))}
+function wildDetails(r){
+ const [,,date,i,g,photo,who,link]=r, [common,sci]=wildlife.names[i]
+ return `<p><span class="wild-chip" style="--ink:${wildGroups[g][1]}">${esc(wildGroups[g][0])}</span></p>${common?`<p><i>${esc(sci)}</i></p>`:''}<small>${wildDate(date)}${who?' · seen by '+esc(who):''}</small>`+
+  (photo?`<img class="selection-photo" src="${esc(photo)}" alt="Photo of ${esc(common||sci)}" loading="lazy"><small>Photo © ${esc(who||'observer')}, iNaturalist</small>`:'')+
+  (link?`<p><a href="${esc(link)}">See on iNaturalist</a></p>`:'')
+}
+function wildList(list){
+ const byName=new Map()
+ for(const r of list)byName.set(r[3],[(byName.get(r[3])?.[0]||0)+1,r[4]])
+ return '<ul class="data-list wild-list">'+[...byName].sort((a,b)=>b[1][0]-a[1][0]).map(([i,[n,g]])=>`<li style="--ink:${wildGroups[g][1]}">${esc(wildName(i))}${n>1?' · '+n:''}</li>`).join('')+'</ul>'
+}
 function sampleSubset(){return activities.filter(a=>a.date>=start&&a.date<=end)}
 function activityDetails(act){
  return `<small>${dateLabel(act.date)} · ${esc(act.location)}</small><p>${esc(act.note)}</p><p>${act.vol} volunteers · ${act.qty} ${esc(act.unit)}</p>${act.ph?`<img class="selection-photo" src="${esc(act.ph)}" alt="Illustrative activity photo" loading="lazy">`:''}`
@@ -203,6 +220,19 @@ function draw(records= subset(),work=sampleSubset()){
    pin(...xy(birdSites[site]),{label:number(list.length)+' bird sightings',kind:'Public bird sightings',color:colors[0],
       diameter:10+Math.log2(list.length+1)*4,
       body:`<p>${number(list.length)} sightings · ${dateLabel(start)} to ${dateLabel(end)}</p>`+speciesList(tally(list),12)})
+  }
+ }
+ if(layers[5]){
+  const low=compact(start), high=compact(end)
+  const list=wildlife.records.filter(r=>+r[2]>=low&&+r[2]<=high&&visibleWildGroups.has(r[4]))
+  const loose=list.filter(r=>r[0]===null)
+  if(loose.length)pin(...wildCentre,{label:number(loose.length)+' wildlife records without an exact spot',kind:'Seen at the Aeri, exact spot not given',color:'#8a8a8a',
+   diameter:10+Math.log2(loose.length+1)*4,
+   body:`<p>${number(loose.length)} records from ${dateLabel(start)} to ${dateLabel(end)}. The observer marked the whole Aeri rather than one spot, so these are listed here instead of placed on the map.</p>`+wildList(loose)})
+  for(const r of list)if(r[0]!==null){
+   const before=$('markers').childElementCount
+   pin(...xy([r[0],r[1]]),{label:wildName(r[3]),kind:wildName(r[3]),color:wildGroups[r[4]][1],diameter:14,body:wildDetails(r)})
+   if($('markers').childElementCount>before)$('markers').lastElementChild.style.zIndex=3
   }
  }
  if(layers[2]){
@@ -490,6 +520,7 @@ function render(){
   label.querySelector('input').checked=layers[i]
  }
  $('workLegend').hidden=chapter!==2
+ $('wildLegend').hidden=!layerOptions[5].chapters.includes(chapter)||!layers[5]
  updateBasemapButtons()
  $('metrics').innerHTML=[[allTotals.size,'bird species',number(birdRecords.length)+' sightings · 2014–2026'],[latest.veg+'%','estimated water hyacinth',dateLabel(latest.date)],['240','weeks of volunteer work','Through Dec 2026']].map(([n,name,date],i)=>`<button class="metric ${i===chapter?'selected':''}" ${style(i)} data-go="${i}"><span class="bubble">${icon(i)}</span><span><strong class="accent">${n}</strong> ${name}<small>${date}</small></span></button>`).join('')
  clearSelection()
@@ -498,22 +529,29 @@ function render(){
 }
 const layerMarkup=layerOptions.map(({name,color},i)=>
  `<label data-layer-row="${i}" style="--layer:${color}"><input type="checkbox" data-layer="${i}"><span class="layer-swatch" aria-hidden="true"></span>${name}</label>`)
+const wildCounts=wildGroups.map((_,g)=>wildlife.records.filter(r=>r[4]===g).length)
+const wildMarkup=wildGroups.map(([name,color],g)=>wildCounts[g]?`<label class="category-layer" style="--layer:${color}"><input type="checkbox" data-wild-group="${g}" checked><span class="layer-swatch" aria-hidden="true"></span>${esc(name)}</label>`:'').join('')
 const categoryMarkup=[...workCategories].map(([type,{title,color}])=>
  `<label class="category-layer" style="--layer:${color}"><input type="checkbox" data-work-type="${type}" checked><span class="layer-swatch" aria-hidden="true"></span>${esc(title)}</label>`).join('')
 $('layerOptions').insertAdjacentHTML('beforeend',
- [layerMarkup[0],layerMarkup[1],layerMarkup[3],layerMarkup[2],`<details id="workLegend" open><summary>Work types</summary>${categoryMarkup}</details>`,layerMarkup[4]].join('')+
+ [layerMarkup[0],layerMarkup[1],layerMarkup[3],layerMarkup[2],`<details id="workLegend" open><summary>Work types</summary>${categoryMarkup}</details>`,layerMarkup[4],layerMarkup[5],`<details id="wildLegend" open><summary>Wildlife groups · iNaturalist</summary>${wildMarkup}</details>`].join('')+
  '<label data-boundary style="--layer:#a2ffe0"><input type="checkbox" id="boundaryToggle" checked><span class="layer-swatch" aria-hidden="true"></span>Aeri boundary</label>')
+if(matchMedia('(max-width: 999px)').matches)$('wildLegend').open=false
 $('layerOptions').onchange=event=>{
  if(event.target.id==='boundaryToggle'){
   boundaryVisible=event.target.checked
   $('outline').toggleAttribute('hidden',!boundaryVisible)
   return
  }
- const {layer,workType}=event.target.dataset
- if(workType){
+ const {layer,workType,wildGroup}=event.target.dataset
+ if(wildGroup!==undefined){
+  if(event.target.checked)visibleWildGroups.add(+wildGroup)
+  else visibleWildGroups.delete(+wildGroup)
+ }else if(workType){
   if(event.target.checked)visibleWorkCategories.add(workType)
   else visibleWorkCategories.delete(workType)
  }else layers[+layer]=event.target.checked
+ $('wildLegend').hidden=!layerOptions[5].chapters.includes(chapter)||!layers[5]
  clearSelection()
  draw()
 }

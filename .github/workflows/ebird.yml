@@ -1,4 +1,4 @@
-name: Monthly eBird update
+name: Monthly eBird and iNaturalist update
 on:
   schedule:
     - cron: '30 1 1 * *'   # 1st of every month, 7:00 AM IST
@@ -23,11 +23,13 @@ jobs:
           EBIRD_KEY: ${{ secrets.EBIRD_KEY }}
           EBIRD_START: ${{ github.event.inputs.start }}
         run: python scripts/ebird_pull.py
+      - name: Fetch iNaturalist wildlife records (via GBIF)
+        run: python scripts/inat_pull.py
       - name: Commit new data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
-          git add ebird.js
-          git diff --cached --quiet || git commit -m "Monthly eBird update"
+          git add ebird.js wildlife.js
+          git diff --cached --quiet || git commit -m "Monthly eBird and iNaturalist update"
           git pull --rebase
           git push
