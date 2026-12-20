@@ -1,4 +1,4 @@
-"""Monthly eBird pull for Korattur Lake Watch.
+"""Monthly eBird pull for Korattur Aeri Watch.
 
 Fetches every eBird checklist submitted in the lake's district since the last run,
 keeps the checklists whose location lies inside the mapped lake boundary (or up to
