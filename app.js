@@ -164,6 +164,7 @@ function inRange(item){return item.date>=start&&item.date<=end}
 function reading(){
  if(pickedScene&&!pickedScene.cloudy)return pickedScene
  return observations.filter(o=>o.date>=start&&o.date<=(pickedScene?.date||end)).at(-1)
+  ||(start.slice(0,7)===thisMonth?observations.filter(o=>o.date<=end).at(-1):undefined)
 }
 function subset(){
  const low=compact(start), high=compact(end)
@@ -218,9 +219,13 @@ function draw(records= subset(),work=sampleSubset()){
 }
 
 function selectChapter(i,scroll=false){
+ const leaving=chapter
  chapter=i
  layers=[...defaults[i]]
- render()
+ const onThisMonth=start.slice(0,7)===thisMonth&&end.slice(0,7)===thisMonth
+ if(i===1&&leaving!==1)applyMonths(thisMonth,thisMonth)
+ else if(i!==1&&leaving===1&&onThisMonth)applyMonths(firstMonth,lastMonth)
+ else render()
  if(scroll)$('explore').scrollIntoView({block:'start'})
 }
 const firstMonth=archiveStart.slice(0,7)
@@ -231,6 +236,7 @@ function shiftMonth(month,offset){
  return date.toISOString().slice(0,7)
 }
 const lastSixMonths=shiftMonth(lastMonth,-5)
+const thisMonth=[new Date().toISOString().slice(0,7),lastMonth].sort()[0]
 function applyMonths(fromMonth,toMonth){
  $('rangeError').hidden=true
  start=fromMonth===firstMonth?archiveStart:fromMonth+'-01'
@@ -250,7 +256,7 @@ for(let month=firstMonth;month<=lastMonth;month=shiftMonth(month,1)){
 }
 for(const id of ['from','to'])$(id).innerHTML=monthOptions.join('')
 for(const button of document.querySelectorAll('[data-period]')){
- button.onclick=()=>applyMonths(button.dataset.period==='six'?lastSixMonths:firstMonth,lastMonth)
+ button.onclick=()=>button.dataset.period==='month'?applyMonths(thisMonth,thisMonth):applyMonths(button.dataset.period==='six'?lastSixMonths:firstMonth,lastMonth)
 }
 $('range').onsubmit=event=>{
  event.preventDefault()
@@ -429,6 +435,7 @@ function drawTimeline(){
  renderMonthChart(from,to)
  document.querySelector('[data-period="all"]').setAttribute('aria-pressed',String(from===firstMonth&&to===lastMonth))
  document.querySelector('[data-period="six"]').setAttribute('aria-pressed',String(from===lastSixMonths&&to===lastMonth))
+ document.querySelector('[data-period="month"]').setAttribute('aria-pressed',String(from===thisMonth&&to===thisMonth))
  $('selectedImage').textContent=pickedScene?'Satellite image · '+dateLabel(pickedScene.date):'No satellite image'
  $('rangeSummary').textContent=(from===to?monthLabel(from):monthLabel(from)+' to '+monthLabel(to))+
   (pickedScene?.cloudy?' · Cloudy image':pickedScene?' · Clearest available image':' · No imagery in range')
