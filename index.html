@@ -244,10 +244,9 @@ button:disabled{opacity:.45;cursor:default}
 .sat-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px}.sat-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .sat-key button{margin-left:auto;border:1px solid #196ba1;color:#196ba1;background:#fff;border-radius:99px;padding:6px 12px;font-weight:700;min-height:36px}
 .tabs button{position:relative}
-.tabs button.next,.glow{animation:nudge 1.4s ease-in-out infinite;position:relative;z-index:1}
-summary.glow{border-radius:8px}
-@keyframes nudge{0%,100%{box-shadow:0 0 0 1px rgba(240,180,0,.45),0 0 4px 0 rgba(240,180,0,.25)}50%{box-shadow:0 0 0 1.5px rgba(240,180,0,.6),0 0 9px 1px rgba(240,180,0,.3)}}
-@media(prefers-reduced-motion:reduce){.tabs button.next,.glow{animation:none}}
+.tabs button.next,#satToggle.glow,details:has(>summary.glow){animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{0%,100%{background-color:#fff}50%{background-color:#fff3c4}}
+@media(prefers-reduced-motion:reduce){.tabs button.next,#satToggle.glow,details:has(>summary.glow){animation:none}}
 .donate{margin:0 0 30px;padding:28px 22px;border-radius:16px;background:#fff;border:1px solid #d5dfd9}
 .donate h2{margin:0 0 10px}.donate p{max-width:720px}
 .pay{display:flex;flex-wrap:wrap;gap:20px;margin:18px 0}
@@ -256,6 +255,7 @@ summary.glow{border-radius:8px}
 .bank dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 .bank dt{color:#536760;font-size:14px}.bank dd{margin:0;font-weight:700;word-break:break-word}
 .qr{flex:0 0 auto;text-align:center}.qr img{width:200px;height:200px;display:block;border-radius:8px;border:1px solid #d5dfd9;background:#fff;padding:8px}.qr small{display:block;margin-top:6px;color:#536760}
+.target{margin-top:14px;font-size:18px;color:#153d35}.target b{font-size:26px;margin:0 6px}.target span{display:block;color:#536760;font-size:15px}
 .donate-btn{display:inline-block;background:#174b40;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700}
 .donate-btn:hover{text-decoration:none;filter:brightness(1.1)}
 </style></head>
@@ -350,7 +350,8 @@ summary.glow{border-radius:8px}
 </section>
 <section class="donate" id="donate">
 <h2>Help us keep this page running</h2>
-<p>This page is a demo built on past records. To run it on our website with live satellite and bird data every month, we need to build it properly and set it up to run. That costs <b>₹45,430</b>, one time, including GST. Please contribute to KAPMI.</p>
+<p>This page is a demo built on past records. To run it on our website with live satellite and bird data every month, we need to build it properly and set it up to run. Please contribute to KAPMI.</p>
+<p class="target">Funding target: <b>₹45,430</b> <span>one time, including GST</span></p>
 <div class="pay">
 <div class="bank"><h3>Bank transfer</h3>
 <dl><dt>Account name</dt><dd>Korattur Aeri Padukappu Makkal Iyakkam</dd><dt>Account number</dt><dd>925010006561809</dd><dt>Bank</dt><dd>Axis Bank, Annanagar</dd><dt>IFSC</dt><dd>UTIB0000016</dd></dl></div>
@@ -366,4 +367,4 @@ summary.glow{border-radius:8px}
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
-<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=donate2"></script></body></html>
+<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=glow3"></script></body></html>
