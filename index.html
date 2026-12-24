@@ -247,6 +247,7 @@ button:disabled{opacity:.45;cursor:default}
 #satToggle.glow,details:has(>summary.glow),.map-hint.glow{animation:nudge 2s ease-in-out infinite}
 @keyframes nudge{0%,100%{background-color:#fff}50%{background-color:#fff3c4}}
 .map-hint:not(.glow){background:#fff}
+.map-hint{text-align:center;font-weight:700}.hint-arrow{display:block;font-size:22px;line-height:1;margin-top:2px}
 @media(prefers-reduced-motion:reduce){#satToggle.glow,details:has(>summary.glow),.map-hint.glow{animation:none}}
 .donate{margin:0 0 30px;padding:28px 22px;border-radius:16px;background:#fff;border:1px solid #d5dfd9}
 .donate h2{margin:0 0 10px}.donate p{max-width:720px}
@@ -267,7 +268,7 @@ button:disabled{opacity:.45;cursor:default}
 <p class="intro">Korattur Aeri is a lake of about 590 acres in north-west Chennai. <b id="introSpecies"></b> bird species have been recorded here. For years, people living around it have said it is being choked by sewage and weeds. We are KAPMI, the people's movement to protect the Aeri. On this page we put what people have said next to what the satellite and bird records show.</p>
 <p class="question">What will it take to make Korattur Aeri a bird sanctuary?</p>
 <p class="bridge">Start with the map: the birds, the water and the people of one Aeri. Then read the story below.</p>
-<p class="map-hint glow" id="mapHint">Tap <b>Water</b> or <b>KAPMI work</b> to see the water and our work, or <b>All together</b> to see everything at once.</p>
+<p class="map-hint glow" id="mapHint">Select the other tabs to see more <span class="hint-arrow" aria-hidden="true">↓</span></p>
 <div class="tabs" id="explore"></div>
 <div class="frame"><div id="story" class="chapter-overview"></div><div class="layout"><div id="map" aria-label="Interactive map of Korattur Aeri">
 <div id="world"><img id="base" alt="Korattur Aeri"><img id="water" alt=""><img id="vegetation" alt=""><svg id="outline" viewBox="0 0 1568 1500"><polygon fill="#33a58c12" stroke="#a2ffe0" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div></div>
