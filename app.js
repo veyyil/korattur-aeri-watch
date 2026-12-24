@@ -1,3 +1,4 @@
+let tabTouched=false
 const $ = id => document.getElementById(id)
 const chapters = ['Birds','Water','KAPMI work','All together']
 const colors = ['#b63767','#196ba1','#26744e','#174b40']
@@ -471,7 +472,7 @@ function render(){
  const shot=reading()
  const records=subset(), totals=tally(records), work=sampleSubset()
  const story=$('story')
- $('explore').innerHTML=chapters.map((name,i)=>`<button ${style(i)} aria-pressed="${chapter===i}" data-chapter="${i}" class="${i===chapter+1?'next':''}">${icon(i)}${name}</button>`).join('')
+ $('explore').innerHTML=chapters.map((name,i)=>`<button ${style(i)} aria-pressed="${chapter===i}" data-chapter="${i}" class="${!tabTouched&&i!==chapter?'next':''}">${icon(i)}${name}</button>`).join('')
  story.style.setProperty('--ink',colors[chapter])
  const plottedThrough=records.length?dateLabel(fromCompact(Math.max(...records.map(r=>r[1])))):null
  const acres=shot&&number(Math.round(shot.water*5.92))
@@ -519,7 +520,7 @@ $('layerOptions').onchange=event=>{
 }
 document.addEventListener('click',event=>{
  const tab=event.target.closest('[data-chapter]')
- if(tab)return selectChapter(+tab.dataset.chapter)
+ if(tab){tabTouched=true;return selectChapter(+tab.dataset.chapter)}
  const jump=event.target.closest('[data-go]')
  if(jump)selectChapter(+jump.dataset.go,true)
 })
