@@ -555,10 +555,10 @@ $('birdMore').innerHTML=birdEvidence(birdRecords,allTotals)
 const febs=observations.filter(o=>o.date.slice(5,7)==='02')
 const febOf=year=>clearest(febs.filter(o=>o.date.startsWith(year)))
 const febYears=[...new Set(febs.map(o=>o.date.slice(0,4)))]
-const first=febOf(febYears[0]), last=febOf(febYears.at(-1))
+const first=observations.find(o=>o.date==='2017-11-17'), last=febOf(febYears.at(-1))
 const worst=febYears.map(febOf).reduce((a,b)=>b.veg>a.veg?b:a)
 const shots=[first,worst,last]
-$('satIntro').textContent='Satellite photos of the Aeri, all taken in February.'
+$('satIntro').textContent=`Satellite photos of the Aeri from ${shots.map(o=>monthLabel(o.date.slice(0,7))).join(', ').replace(/, ([^,]*)$/,' and $1')}.`
 $('satTrio').innerHTML=shots.map(o=>`<figure><div class="ph"><img src="images/${o.date}tc.webp" alt="Satellite photo of Korattur Aeri, ${dateLabel(o.date)}" loading="lazy"><img class="ndvi" src="images/${o.date}ndvi.webp" alt="" loading="lazy"></div><figcaption><b>${monthLabel(o.date.slice(0,7))}</b>${Math.round(o.veg)}% weeds<div class="bar"><i style="width:${o.veg}%"></i></div></figcaption></figure>`).join('')
 $('satToggle').onclick=()=>{const on=$('satTrio').classList.toggle('plain');$('satToggle').textContent=on?'Show the weeds':'Show the plain photos';$('satToggle').setAttribute('aria-pressed',String(!on))}
 $('satText').innerHTML=`Open water went from <b>${Math.round(first.water)}%</b> of the Aeri in ${first.date.slice(0,4)} to <b>${Math.round(worst.water)}%</b> in ${worst.date.slice(0,4)}. In ${last.date.slice(0,4)} it was <b>${Math.round(last.water)}%</b>${last.water<first.water?`, still short of ${first.date.slice(0,4)}`:''}.`
