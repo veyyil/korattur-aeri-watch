@@ -445,14 +445,15 @@ const birdYearly=(records)=>{
  return buckets
 }
 function birdEvidence(records,totals){
- const flagged=[...totals.keys()].filter(id=>!birdNames[id]).length
+ const concern=new Set(['Spot-billed Pelican','Black-tailed Godwit','Indian Roller','Red-necked Falcon','Black-bellied Plover'])
+ const flagged=[...totals.keys()].filter(id=>concern.has(birdNames[id])).length
  const waterbirds=[...totals.keys()].filter(id=>birdNames[id]&&waterbirdPattern.test(birdNames[id])).length
  const counts=Array(12).fill(0)
  for(const [,date] of records)counts[Math.floor(date/100)%100-1]++
  const winter=counts[11]+counts[0]+counts[1], summer=counts[5]+counts[6]+counts[7]
  const buckets=birdYearly(records)
  const peak=Math.max(1,...[...buckets.values()].map(list=>list.length))
- return `<p><b>${waterbirds}</b> identified waterbird species · <b>${flagged}</b> flagged species across the archive</p>
+ return `<p><b>${waterbirds}</b> identified waterbird species · <b>${flagged}</b> species of conservation concern</p>
  <p>Dec–Feb records: ${number(winter)}. Jun–Aug records: ${number(summer)}. Seasonal totals reflect both birds and observation effort.</p>
  <div class="insight-detail bird-evidence-grid"><div><h4>Most recorded species</h4>${speciesList(totals,6)}</div>
  <div><h4>Annual sightings</h4><div class="bird-bars">${[...buckets].sort(([a],[b])=>a.localeCompare(b)).map(([year,list])=>`<div class="year-bar" role="img" style="--bar:${list.length/peak*100}%" title="${year} · ${number(list.length)} sightings" aria-label="${year}, ${number(list.length)} sightings"><span>${year.slice(2)}</span></div>`).join('')}</div>

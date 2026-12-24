@@ -4,8 +4,8 @@ Fetches every eBird checklist submitted in the lake's district since the last ru
 keeps the checklists whose location lies inside the mapped lake boundary (or up to
 20 m outside it, the same rule as the GBIF data), and writes them to ebird.js.
 Each record is one species on one checklist, placed at the checklist's own location.
-Species eBird marks as sensitive are already hidden by the API. Species flagged for
-conservation are counted but not named, as on the rest of the site.
+Species eBird marks as sensitive are already hidden by the API. Other species of
+conservation concern are named like the rest; locations are checklist points only.
 
 Needs the EBIRD_KEY environment variable (a GitHub Actions secret). Standard library only.
 """
@@ -16,9 +16,6 @@ OUT = os.path.join(ROOT, 'ebird.js')
 HOTSPOT = 'L4991476'            # eBird hotspot: Korattur Lake
 FIRST_DAY = '2026-01-01'        # GBIF already carries eBird data up to 2025
 BUFFER_M = 20
-# Conservation-flagged species: counted, never named (matches the site's rule)
-FLAGGED = {'Pelecanus philippensis', 'Limosa limosa', 'Coracias benghalensis',
-           'Falco chicquera', 'Pluvialis squatarola'}
 KEY = os.environ.get('EBIRD_KEY', '').strip()
 API = 'https://api.ebird.org/v2/'
 
@@ -127,7 +124,7 @@ def main():
                     sci = t['sciName']
                     if sci not in sp_ix:
                         sp_ix[sci] = len(species)
-                        species.append((None if sci in FLAGGED else t['comName'], sci))
+                        species.append((t['comName'], sci))
                     rec = (site_ix[site], date, sp_ix[sci])
                     if rec not in rec_set:
                         rec_set.add(rec); records.append(rec)
