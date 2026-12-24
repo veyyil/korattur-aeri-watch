@@ -243,10 +243,10 @@ button:disabled{opacity:.45;cursor:default}
 <body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Aeri map</a><a href="#tale">The story</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
 <main><h1>Korattur Aeri Watch</h1>
 <p class="goal">Towards making Korattur Aeri a bird sanctuary.</p>
-<p class="intro">Korattur Aeri is a lake of about 590 acres in north-west Chennai. <b id="introSpecies"></b> bird species have been recorded here. For years, people living around it have said it is being choked by sewage and weeds. This page puts what people have said next to what the satellite and bird records show.</p>
+<p class="intro">Korattur Aeri is a lake of about 590 acres in north-west Chennai. <b id="introSpecies"></b> bird species have been recorded here. For years, people living around it have said it is being choked by sewage and weeds. We are KAPMI, the people's movement to protect the Aeri. On this page we put what people have said next to what the satellite and bird records show.</p>
 <p class="question">What will it take to make Korattur Aeri a bird sanctuary?</p>
 <p class="bridge">Start with the map: the birds, the water and the people of one Aeri. Then read the story below.</p>
-<p class="map-hint">The map opens on the birds. Tap <b>Water</b> or <b>KAPMI work</b> to see the other sides, or <b>All together</b> to see everything at once.</p>
+<p class="map-hint">The map opens on the birds. Tap <b>Water</b> or <b>KAPMI work</b> to see the water and our work, or <b>All together</b> to see everything at once.</p>
 <div class="tabs" id="explore"></div>
 <div class="frame"><div id="story" class="chapter-overview"></div><div class="layout"><div id="map" aria-label="Interactive map of Korattur Aeri">
 <div id="world"><img id="base" alt="Korattur Aeri"><img id="water" alt=""><img id="vegetation" alt=""><svg id="outline" viewBox="0 0 1568 1500"><polygon fill="#33a58c12" stroke="#a2ffe0" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div></div>
@@ -281,7 +281,7 @@ button:disabled{opacity:.45;cursor:default}
   </div>
 </div>
 </div></div>
-<div class="tale-bar" role="navigation" aria-label="Story"><a href="#tale1">1 Birds</a><a href="#tale2">2 News</a><a href="#tale3">3 Satellite</a><a href="#tale4">4 KAPMI</a></div>
+<div class="tale-bar" role="navigation" aria-label="Story"><a href="#tale1">1 Birds</a><a href="#tale2">2 News</a><a href="#tale3">3 Satellite</a><a href="#tale4">4 Our work</a></div>
 <div id="tale">
 <section class="tale" id="tale1" style="--ink:#b63767">
 <p class="kicker">1 · What lives here</p>
@@ -311,17 +311,17 @@ button:disabled{opacity:.45;cursor:default}
 <p class="caveat">Estimates from Sentinel-2 photos (10 m squares), not checked on the ground. News reports link the weed growth to sewage. The satellite shows the weeds, not their cause.</p>
 <details class="more"><summary>See every reading since 2017</summary><div id="waterMore"></div></details>
 <button class="to-map" data-go="1">See how the weed cover changed on the map ↑</button>
-<p class="bridge">Through all these years, people have kept turning up.</p>
+<p class="bridge">Through all these years, we have kept turning up.</p>
 </section>
 <section class="tale" id="tale4" style="--ink:#26744e">
-<p class="kicker">4 · What KAPMI does</p>
+<p class="kicker">4 · What we do</p>
 <h2>Every Sunday, for four years</h2>
-<div class="facts"><div><b>210+</b><span>Sundays of cleaning by KAPMI volunteers</span><small>KAPMI on YouTube · May 2026</small></div><div><b>347</b><span>volunteers have joined</span><small>kapmi.org</small></div></div>
-<ol class="steps"><li><b>2014</b> Questions to the government under the Right to Information Act</li><li><b>2016</b> Case taken to the National Green Tribunal</li><li><b>2021</b> Petition to the Chief Minister: stop sewage, fix the boundary</li><li><b>2026</b> Bird sanctuary status raised in the Assembly</li></ol>
+<div class="facts"><div><b>210+</b><span>Sundays of cleaning by our volunteers</span><small>Our YouTube channel · May 2026</small></div><div><b>347</b><span>volunteers have joined us</span><small>kapmi.org</small></div></div>
+<ol class="steps"><li><b>2014</b> We began asking the government questions under the Right to Information Act</li><li><b>2016</b> We took the case to the National Green Tribunal</li><li><b>2021</b> We petitioned the Chief Minister to stop the sewage and fix the boundary</li><li><b>2026</b> Our call for bird sanctuary status was raised in the Assembly</li></ol>
 <p class="caveat">Timeline from S. Sekaran in Citizen Matters (2023), The Hindu (2026) and News7 Tamil.</p>
 <div class="press" id="press4"></div>
-<button class="to-map" data-go="2">See KAPMI's work on the map ↑</button>
-<p class="bridge">Volunteers can clear weeds. Only the government can stop the sewage and protect the Aeri for good.</p>
+<button class="to-map" data-go="2">See our work on the map ↑</button>
+<p class="bridge">We can clear weeds. Only the government can stop the sewage and protect the Aeri for good.</p>
 </section>
 </div>
 <section class="ask" id="ask">
@@ -333,7 +333,7 @@ button:disabled{opacity:.45;cursor:default}
 <p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped Aeri boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species of conservation concern are named; their status is the IUCN Red List category carried by GBIF. Map points are birders' approximate checklist spots, not nests or roosts. From 2026, sightings also come straight from eBird checklists logged at the Aeri, updated on the 1st of every month. Data: eBird, Cornell Lab of Ornithology.</p>
 <p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
 <p><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
-<p><b>KAPMI work.</b> KAPMI's YouTube channel counts 210+ Sunday cleanups (May 2026), and kapmi.org lists 347 volunteers. The work dots on the map, with their dates, places and quantities, are simulated data for the demo, not real KAPMI records. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
+<p><b>Our work.</b> Our YouTube channel counts 210+ Sunday cleanups (May 2026), and kapmi.org lists 347 volunteers. The work dots on the map, with their dates, places and quantities, are simulated data for the demo, not our real records. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
