@@ -471,10 +471,10 @@ function render(){
  const shot=reading()
  const records=subset(), totals=tally(records), work=sampleSubset()
  const story=$('story')
- $('explore').innerHTML=chapters.map((name,i)=>`<button ${style(i)} aria-pressed="${chapter===i}" data-chapter="${i}">${icon(i)}${name}</button>`).join('')
+ $('explore').innerHTML=chapters.map((name,i)=>`<button ${style(i)} aria-pressed="${chapter===i}" data-chapter="${i}" class="${i===chapter+1?'next':''}">${icon(i)}${name}${i===chapter+1?'<span class="nudge" aria-hidden="true">Tap next</span>':''}</button>`).join('')
  story.style.setProperty('--ink',colors[chapter])
  const plottedThrough=records.length?dateLabel(fromCompact(Math.max(...records.map(r=>r[1])))):null
- const acres=shot&&exactDecimal(Math.round(shot.water*10)*592,1000)
+ const acres=shot&&number(Math.round(shot.water*5.92))
  const overview=(label,value,title,copy)=>`<div class="copy">
  <div><div class="label accent">${label}</div><div class="overview-metric"><span class="count accent">${value}</span><h3>${title}</h3></div></div>
  <div class="overview-copy">${copy}</div></div>`
@@ -484,7 +484,7 @@ function render(){
   overview('Community action','210+','Sundays of cleaning',`<p>347 volunteers · our YouTube channel, May 2026</p><p><b>${work.length} activities in this period.</b> Tap a work marker or photo for details.</p><small class="activity-note"><b>Simulated data for demo</b></small>`),
   '<div class="copy"><h3>All together</h3><div class="overview-copy"><p>Choose map layers to explore birds, water and KAPMI work in the same period.</p><small class="activity-note"><b>Simulated data for demo</b></small></div></div>'
  ]
- story.innerHTML=bodies[chapter]
+ story.innerHTML=bodies[chapter]+(chapter<3?`<button type="button" class="next-step" data-chapter="${chapter+1}">Next: ${chapters[chapter+1]} →</button>`:'')
  for(const label of $('layerOptions').querySelectorAll('label[data-layer-row]')){
   const i=+label.dataset.layerRow
   label.hidden=!layerOptions[i].chapters.includes(chapter)
