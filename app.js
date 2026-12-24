@@ -471,10 +471,10 @@ function render(){
  const shot=reading()
  const records=subset(), totals=tally(records), work=sampleSubset()
  const story=$('story')
- $('explore').innerHTML=chapters.map((name,i)=>`<button ${style(i)} aria-pressed="${chapter===i}" data-chapter="${i}">${icon(i)}${name}</button>`).join('')
+ $('explore').innerHTML=chapters.map((name,i)=>`<button ${style(i)} aria-pressed="${chapter===i}" data-chapter="${i}" class="${i===chapter+1?'next':''}">${icon(i)}${name}</button>`).join('')
  story.style.setProperty('--ink',colors[chapter])
  const plottedThrough=records.length?dateLabel(fromCompact(Math.max(...records.map(r=>r[1])))):null
- const acres=shot&&exactDecimal(Math.round(shot.water*10)*592,1000)
+ const acres=shot&&number(Math.round(shot.water*5.92))
  const overview=(label,value,title,copy)=>`<div class="copy">
  <div><div class="label accent">${label}</div><div class="overview-metric"><span class="count accent">${value}</span><h3>${title}</h3></div></div>
  <div class="overview-copy">${copy}</div></div>`
@@ -580,3 +580,5 @@ addEventListener('scroll',()=>{if(!taleTick){taleTick=true;requestAnimationFrame
 addEventListener('resize',markTale)
 markTale()
 render()
+
+document.querySelectorAll('.glow').forEach(el=>el.addEventListener('click',()=>el.classList.remove('glow'),{once:true}))
