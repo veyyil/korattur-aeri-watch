@@ -224,7 +224,7 @@ function selectChapter(i,scroll=false){
  layers=[...defaults[i]]
  const clearMonth=latest.date.slice(0,7)
  const onThisMonth=start.slice(0,7)===clearMonth&&end.slice(0,7)===clearMonth
- if(i===1&&leaving!==1){applyMonths(clearMonth,clearMonth);pickedScene=latest;render()}
+ if(i===1&&leaving!==1)showCurrent()
  else if(i!==1&&leaving===1&&onThisMonth)applyMonths(firstMonth,lastMonth)
  else render()
  if(scroll)$('explore').scrollIntoView({block:'start'})
@@ -238,6 +238,7 @@ function shiftMonth(month,offset){
 }
 const lastSixMonths=shiftMonth(lastMonth,-5)
 const thisMonth=[new Date().toISOString().slice(0,7),lastMonth].sort()[0]
+function showCurrent(){const m=latest.date.slice(0,7);applyMonths(m,m);pickedScene=latest;render()}
 function applyMonths(fromMonth,toMonth){
  $('rangeError').hidden=true
  start=fromMonth===firstMonth?archiveStart:fromMonth+'-01'
@@ -257,7 +258,7 @@ for(let month=firstMonth;month<=lastMonth;month=shiftMonth(month,1)){
 }
 for(const id of ['from','to'])$(id).innerHTML=monthOptions.join('')
 for(const button of document.querySelectorAll('[data-period]')){
- button.onclick=()=>button.dataset.period==='month'?applyMonths(thisMonth,thisMonth):applyMonths(button.dataset.period==='six'?lastSixMonths:firstMonth,lastMonth)
+ button.onclick=()=>button.dataset.period==='month'?showCurrent():applyMonths(button.dataset.period==='six'?lastSixMonths:firstMonth,lastMonth)
 }
 $('range').onsubmit=event=>{
  event.preventDefault()
@@ -436,7 +437,7 @@ function drawTimeline(){
  renderMonthChart(from,to)
  document.querySelector('[data-period="all"]').setAttribute('aria-pressed',String(from===firstMonth&&to===lastMonth))
  document.querySelector('[data-period="six"]').setAttribute('aria-pressed',String(from===lastSixMonths&&to===lastMonth))
- document.querySelector('[data-period="month"]').setAttribute('aria-pressed',String(from===thisMonth&&to===thisMonth))
+ document.querySelector('[data-period="month"]').setAttribute('aria-pressed',String(from===latest.date.slice(0,7)&&to===from))
  $('selectedImage').textContent=pickedScene?'Satellite image · '+dateLabel(pickedScene.date):'No satellite image'
  $('rangeSummary').textContent=(from===to?monthLabel(from):monthLabel(from)+' to '+monthLabel(to))+
   (pickedScene?.cloudy?' · Cloudy image':pickedScene?' · Clearest available image':' · No imagery in range')
