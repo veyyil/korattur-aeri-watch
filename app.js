@@ -520,7 +520,7 @@ $('layerOptions').onchange=event=>{
 }
 document.addEventListener('click',event=>{
  const tab=event.target.closest('[data-chapter]')
- if(tab){tabTouched=true;return selectChapter(+tab.dataset.chapter)}
+ if(tab){tabTouched=true;$('mapHint')?.classList.remove('glow');return selectChapter(+tab.dataset.chapter)}
  const jump=event.target.closest('[data-go]')
  if(jump)selectChapter(+jump.dataset.go,true)
 })
