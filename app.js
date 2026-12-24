@@ -37,8 +37,8 @@ const layerOptions=[
 const workCategories=new Map(activities.map(({k,title,color})=>[k,{title,color}]))
 const visibleWorkCategories=new Set(workCategories.keys())
 let boundaryVisible=true
-let chapter=3, start=archiveStart, end=archiveEnd
-let layers=[...defaults[3]], pickedScene=bestArchive
+let chapter=0, start=archiveStart, end=archiveEnd
+let layers=[...defaults[0]], pickedScene=bestArchive
 let mapView='dated'
 let zoom=1, dx=0, dy=0, drag
 const map=$('map')
@@ -541,12 +541,16 @@ press('press2',/sewage pool|Public protest|neglect|hyacinth/i)
 press('press4',/sanctuary|Sekaran|YouTube/i)
 const speciesCount=allTotals.size
 $('introSpecies').textContent=speciesCount
-$('birdFacts').innerHTML=[[number(speciesCount),'bird species recorded at the Aeri','eBird and GBIF, 2014 to 2026'],[number(birdRecords.length),'sightings logged by birders','eBird and GBIF'],['Flamingos','Greater flamingos and painted storks among them','Named in public records']]
+$('birdFacts').innerHTML=[[number(speciesCount),'bird species recorded at the Aeri','eBird and GBIF, 2014 to 2026'],[number(birdRecords.length),'sightings logged by birders','eBird and GBIF']]
  .map(([n,what,src])=>`<div><b>${n}</b><span>${what}</span><small>${src}</small></div>`).join('')
 const statusName={NT:'Near threatened',VU:'Vulnerable',EN:'Endangered',CR:'Critically endangered'}
 $('protectList').innerHTML=Object.entries(birdStatus).map(([name,code])=>[name,code,birdNames.indexOf(name)]).filter(([,,id])=>id>=0)
  .sort((a,b)=>(allTotals.get(b[2])||0)-(allTotals.get(a[2])||0))
  .map(([name,code,id])=>`<div><b>${esc(name)}</b><em class="${code.toLowerCase()}">${statusName[code]}</em><small>${number(allTotals.get(id)||0)} sighting${(allTotals.get(id)||0)===1?'':'s'} at the Aeri</small></div>`).join('')
+const birdRow=([id,n])=>`<li>${esc(birdNames[id])}<span>${number(n)}</span></li>`
+$('mostSeen').innerHTML=topSpecies(allTotals,8).map(birdRow).join('')
+const bigNames=['Spot-billed Pelican','Painted Stork','Grey Heron','Purple Heron','Glossy Ibis','Asian Openbill','Oriental Darter','Greater Flamingo']
+$('bigBirds').innerHTML=bigNames.map(n=>birdNames.indexOf(n)).filter(id=>id>=0&&allTotals.get(id)).map(id=>[id,allTotals.get(id)]).sort((a,b)=>b[1]-a[1]).map(birdRow).join('')
 $('birdMore').innerHTML=birdEvidence(birdRecords,allTotals)
 const febs=observations.filter(o=>o.date.slice(5,7)==='02')
 const febOf=year=>clearest(febs.filter(o=>o.date.startsWith(year)))
@@ -560,6 +564,6 @@ $('satText').innerHTML=`Open water went from <b>${Math.round(first.water)}%</b> 
 $('waterMore').innerHTML=`<div class="chart-key"><b style="--key:#8a4388">Estimated hyacinth</b><b style="--key:#196ba1">Open water</b></div>${waterHistory()}${readingsTable()}`
 $('askText').textContent=`${number(speciesCount)} bird species already depend on it. The satellite shows the water can open up again. KAPMI believes sanctuary status would make its protection someone's duty.`
 const taleLinks=[...document.querySelectorAll('.tale-bar a')]
-const taleWatch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)taleLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'})
+const taleWatch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)taleLinks.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'})
 for(const a of taleLinks)taleWatch.observe($(a.getAttribute('href').slice(1)))
 render()
