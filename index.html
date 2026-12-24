@@ -216,10 +216,33 @@ button:disabled{opacity:.45;cursor:default}
 #workLegend summary{gap:6px;padding:2px 0;font-size:inherit}
 #workLegend summary::after{font-size:13px;line-height:1}
 #workLegend label{padding-left:3px}
+
+.intro{max-width:760px;font-size:18px;margin:12px 0 0}.question{font-size:20px;font-weight:700;color:#174b40;margin:14px 0 0}
+.bridge{font-style:italic;color:#174b40;font-size:17px;margin:16px 0 0}.bridge:before{content:"→ "}
+.tale-bar{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;background:#f7f8f4ee;padding:10px 0;margin-top:26px;border-bottom:1px solid #dfe4dc}
+.tale-bar a{padding:5px 12px;border-radius:99px;background:#e8ece5;color:#2c4a43;text-decoration:none;font-size:14px}.tale-bar a.on{background:#174b40;color:#fff}
+.tale{padding:34px 0;border-bottom:1px solid #dfe4dc;scroll-margin-top:60px}.tale h2{margin:0 0 12px}.tale h3{margin:24px 0 4px;color:var(--ink)}
+.kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.facts>div{background:#fff;border:1px solid #dfe4dc;border-left:5px solid var(--ink);border-radius:12px;padding:14px}
+.facts b{display:block;font-size:36px;line-height:1.1;color:var(--ink)}.facts span{display:block;font-weight:600}.facts small{color:#5f716c}
+.protect{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}.protect div{background:#fff;border:1px solid #dfe4dc;border-radius:12px;padding:12px}
+.protect b{display:block}.protect em{display:inline-block;margin:4px 0;padding:2px 8px;border-radius:99px;font-style:normal;font-size:12px;font-weight:700;background:#fbe3c8;color:#8a4a00}.protect em.vu{background:#f7d0d0;color:#8f1d1d}.protect small{display:block;color:#5f716c}
+.press{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:16px}.press a{display:block;background:#fff;border:1px solid #dfe4dc;border-left:5px solid var(--ink);border-radius:12px;padding:12px;color:#153d35;text-decoration:none;font-weight:600}.press small{display:block;font-weight:400;color:#5f716c;margin-bottom:4px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.trio figure{margin:0;background:#fff;border:1px solid #dfe4dc;border-radius:12px;overflow:hidden}.trio img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.trio figcaption{padding:8px 10px;font-size:14px}.trio figcaption b{display:block;font-size:17px}
+.bar{height:8px;border-radius:9px;background:#dfe9f2;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:#1e7828}
+.caveat{font-size:13px;color:#5f716c}.more{margin-top:14px}.more summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.steps{list-style:none;padding:0 0 0 14px;margin:16px 0 0;border-left:3px solid var(--ink)}.steps li{padding:4px 0 8px}.steps b{display:inline-block;min-width:52px;color:var(--ink)}
+.to-map{margin-top:16px;border:1px solid var(--ink);color:var(--ink);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer}
+.ask{margin:30px 0;padding:34px 26px;border-radius:16px;background:#174b40;color:#fff}.ask .kicker{color:#bfe3d6}.ask h2{color:#fff;margin:0 0 10px}.ask p{max-width:720px;color:#e3f1ec}
+.tale-bar a{font:600 14px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none}
+@media(max-width:700px){.protect{grid-template-columns:1fr 1fr}.intro{font-size:16px}.trio{gap:6px}.trio figcaption{font-size:12px;padding:6px}.trio figcaption b{font-size:14px}.facts b{font-size:30px}.ask{padding:26px 18px}}
 </style></head>
-<body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Aeri map</a><a href="#insights">Insights</a><a href="#record">In the media</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
+<body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Aeri map</a><a href="#tale">The story</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
 <main><h1>Korattur Aeri Watch</h1>
 <p class="goal">Towards making Korattur Aeri a bird sanctuary.</p>
+<p class="intro">Korattur Aeri is a lake of about 590 acres in north-west Chennai. <b id="introSpecies"></b> bird species have been recorded here. For years, people living around it have said it is being choked by sewage and weeds. This page puts what people have said next to what the satellite and bird records show.</p>
+<p class="question">What will it take to make Korattur Aeri a bird sanctuary?</p>
+<p class="bridge">Start with the map: the birds, the water and the people of one Aeri. Then read the story below.</p>
 <div class="tabs" id="explore"></div>
 <div class="frame"><div id="story" class="chapter-overview"></div><div class="layout"><div id="map" aria-label="Interactive map of Korattur Aeri">
 <div id="world"><img id="base" alt="Korattur Aeri"><img id="water" alt=""><img id="vegetation" alt=""><svg id="outline" viewBox="0 0 1568 1500"><polygon fill="#33a58c12" stroke="#a2ffe0" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div></div>
@@ -254,14 +277,58 @@ button:disabled{opacity:.45;cursor:default}
   </div>
 </div>
 </div></div>
-<div class="grid" id="metrics"></div>
-<section id="insights"><h2>Aeri insights</h2><p class="insights-archive">Bird records, satellite readings and KAPMI work across their full archives.</p><div class="grid" id="cards"></div></section>
-<section id="record"><h2>In the media</h2><div class="box" id="news"></div></section>
-<details id="sources"><summary>Sources</summary>
-<p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped Aeri boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species of conservation concern, such as the Spot-billed Pelican and Black-tailed Godwit, are named. Map points are birders' approximate checklist spots, not nests or roosts. From 2026, sightings also come straight from eBird checklists logged at the Aeri, updated on the 1st of every month. Data: eBird, Cornell Lab of Ornithology.</p>
+<nav class="tale-bar" aria-label="Story"><a href="#tale1">1 What lives here</a><a href="#tale2">2 What people have raised</a><a href="#tale3">3 What the satellite shows</a><a href="#tale4">4 Who is acting</a><a href="#ask">The ask</a></nav>
+<div id="tale">
+<section class="tale" id="tale1" style="--ink:#b63767">
+<p class="kicker">1 · What lives here</p>
+<h2>A home for birds in the middle of the city</h2>
+<div class="facts" id="birdFacts"></div>
+<h3>Species worth protecting</h3>
+<p>These birds recorded at the Aeri are listed as threatened or close to it on the IUCN Red List, the world's list of species at risk.</p>
+<div class="protect" id="protectList"></div>
+<div class="press" id="press1"></div>
+<details class="more"><summary>More on the bird records</summary><div id="birdMore"></div></details>
+<button class="to-map" data-go="0">See the bird records on the map ↑</button>
+<p class="bridge">But the people who live around it say this home is under strain.</p>
+</section>
+<section class="tale" id="tale2" style="--ink:#196ba1">
+<p class="kicker">2 · What people have raised</p>
+<h2>What has been reported, again and again</h2>
+<div class="press" id="press2"></div>
+<p class="bridge">Sewage can't be seen from space, but the weeds can. Here is what the satellite saw.</p>
+</section>
+<section class="tale" id="tale3" style="--ink:#196ba1">
+<p class="kicker">3 · What the satellite shows</p>
+<h2 id="satTitle">The weeds took over the water, and have not fully gone</h2>
+<p id="satIntro"></p>
+<div class="trio" id="satTrio"></div>
+<p id="satText"></p>
+<p class="caveat">Estimates from Sentinel-2 photos (10 m squares), not checked on the ground. News reports link the weed growth to sewage. The satellite shows the weeds, not their cause.</p>
+<details class="more"><summary>See every reading since 2017</summary><div id="waterMore"></div></details>
+<button class="to-map" data-go="1">See how the weed cover changed on the map ↑</button>
+<p class="bridge">Through all these years, people have kept turning up.</p>
+</section>
+<section class="tale" id="tale4" style="--ink:#26744e">
+<p class="kicker">4 · Who is acting</p>
+<h2>Every Sunday, for four years</h2>
+<div class="facts"><div><b>210+</b><span>Sundays of cleaning by KAPMI volunteers</span><small>KAPMI on YouTube · May 2026</small></div><div><b>347</b><span>volunteers have joined</span><small>kapmi.org</small></div></div>
+<ol class="steps"><li><b>2014</b> Questions to the government under the Right to Information Act</li><li><b>2016</b> Case taken to the National Green Tribunal</li><li><b>2021</b> Petition to the Chief Minister: stop sewage, fix the boundary</li><li><b>2026</b> Bird sanctuary status raised in the Assembly</li></ol>
+<p class="caveat">Timeline from S. Sekaran in Citizen Matters (2023), The Hindu (2026) and News7 Tamil.</p>
+<div class="press" id="press4"></div>
+<button class="to-map" data-go="2">See KAPMI's work on the map ↑</button>
+<p class="bridge">Volunteers can clear weeds. Only the government can stop the sewage and protect the Aeri for good.</p>
+</section>
+</div>
+<section class="ask" id="ask">
+<p class="kicker">The ask</p>
+<h2>Declare Korattur Aeri a bird sanctuary, and keep it cared for.</h2>
+<p id="askText"></p>
+</section>
+<details id="sources"><summary>How we know · sources and limits</summary>
+<p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped Aeri boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species of conservation concern are named; their status is the IUCN Red List category carried by GBIF. Map points are birders' approximate checklist spots, not nests or roosts. From 2026, sightings also come straight from eBird checklists logged at the Aeri, updated on the 1st of every month. Data: eBird, Cornell Lab of Ornithology.</p>
 <p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
 <p><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
-<p><b>KAPMI work.</b> The December 2026 project notes report 240 weekly work sessions and 347 volunteers. The activity log, dates, locations and quantities are simulated. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
+<p><b>KAPMI work.</b> KAPMI's YouTube channel counts 210+ Sunday cleanups (May 2026), and kapmi.org lists 347 volunteers. The work dots on the map, with their dates, places and quantities, are simulated data for the demo, not real KAPMI records. Photos illustrate the activity types. See <a href="https://kapmi.org/">KAPMI’s website</a> for its work.</p>
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>

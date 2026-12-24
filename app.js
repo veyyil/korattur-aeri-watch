@@ -37,8 +37,8 @@ const layerOptions=[
 const workCategories=new Map(activities.map(({k,title,color})=>[k,{title,color}]))
 const visibleWorkCategories=new Set(workCategories.keys())
 let boundaryVisible=true
-let chapter=0, start=archiveStart, end=archiveEnd
-let layers=[...defaults[0]], pickedScene=bestArchive
+let chapter=3, start=archiveStart, end=archiveEnd
+let layers=[...defaults[3]], pickedScene=bestArchive
 let mapView='dated'
 let zoom=1, dx=0, dy=0, drag
 const map=$('map')
@@ -481,7 +481,7 @@ function render(){
  const bodies=[
   overview('Bird diversity',totals.size,'Bird species recorded',`<p>${number(records.length)} sightings from ${dateLabel(start)} to ${dateLabel(end)}. ${plottedThrough?'Latest bird record '+plottedThrough+'. ':''}Tap a pink circle for sightings at that spot.</p><a href="https://ebird.org/hotspot/L4991476">View on eBird</a>`),
   shot?overview('Water & habitat',shot.veg+'%','Water hyacinth cover estimate',`<p>Open water covered ${shot.water}% of the study area, or about ${acres} acres, on ${dateLabel(shot.date)}. Tap a highlighted spot for its reading.</p><small>Sewage can fuel plant growth. The estimate covers surface plants. Compare similar seasons and verify species in the field.</small>`):'<div class="copy"><h3>Water & habitat</h3><p>No clear observation in the selected period.</p></div>',
-  overview('Community action',240,'Weeks of volunteer work',`<p>347 volunteers · weekly work since 2022 · project notes, Dec 2026</p><p><b>${work.length} activities in this period.</b> Tap a work marker or photo for details.</p><small class="activity-note"><b>Activity records are simulated.</b></small>`),
+  overview('Community action','210+','Sundays of cleaning',`<p>347 volunteers · KAPMI on YouTube, May 2026</p><p><b>${work.length} activities in this period.</b> Tap a work marker or photo for details.</p><small class="activity-note"><b>Activity records are simulated.</b></small>`),
   '<div class="copy"><h3>All together</h3><div class="overview-copy"><p>Choose map layers to explore birds, water and KAPMI work in the same period.</p><small class="activity-note"><b>Activity records are simulated.</b></small></div></div>'
  ]
  story.innerHTML=bodies[chapter]
@@ -492,7 +492,6 @@ function render(){
  }
  $('workLegend').hidden=chapter!==2
  updateBasemapButtons()
- $('metrics').innerHTML=[[allTotals.size,'bird species',number(birdRecords.length)+' sightings · 2014–2026'],[latest.veg+'%','estimated water hyacinth',dateLabel(latest.date)],['240','weeks of volunteer work','Through Dec 2026']].map(([n,name,date],i)=>`<button class="metric ${i===chapter?'selected':''}" ${style(i)} data-go="${i}"><span class="bubble">${icon(i)}</span><span><strong class="accent">${n}</strong> ${name}<small>${date}</small></span></button>`).join('')
  clearSelection()
  draw(records,work)
  drawTimeline()
@@ -531,16 +530,36 @@ for(const activity of activities){
 }
 const activitySummary=[...activitiesByType].sort((a,b)=>b[1]-a[1]).map(([name,count])=>
  `<span class="archive-line">${esc(name)} <small>${number(count)} activities</small></span>`).join('')
-$('cards').innerHTML=[
- ['A case for sanctuary status',`<p><b>${number(birdRecords.length)}</b> sightings across <b>${allTotals.size}</b> species.</p>`+birdEvidence(birdRecords,allTotals),'Public bird archive · 2014–2026'],
- ['Changes in habitat',`<div class="chart-key"><b style="--key:#8a4388">Estimated hyacinth</b><b style="--key:#196ba1">Open water</b></div>${waterHistory()}${readingsTable()}`,'Sentinel-2 · 145 usable observations'],
- ['KAPMI volunteer work',`<p><b>240</b> weeks of volunteer work and <b>347</b> volunteers, according to the December 2026 project notes.</p><p><b>Activity records</b> · ${number(activities.length)} activities</p>${activitySummary}<small class="activity-note"><b>Activity records are simulated.</b></small>`,'KAPMI volunteer programme']
-].map(([title,body,source],i)=>`<article ${style(i)}><div class="insight-overview"><h3 class="accent">${icon(i)} ${title}</h3><small>${source}</small></div><div class="insight-content">${body}</div></article>`).join('')
-
-const combinedNews=[
+const allNews=[
  ...news,
  ['The Times of India','Migration and pressures on Korattur Lake','https://timesofindia.indiatimes.com/city/chennai/mayday-for-winged-migrants/articleshow/120390673.cms'],
  ['The Times of India · 2022','Water hyacinth and flood risk at Korattur Lake','https://timesofindia.indiatimes.com/city/chennai/water-hyacinth-chokes-korattur-lake-poses-threat-of-flooding/articleshow/94954044.cms']
 ]
-$('news').innerHTML=combinedNews.map(([source,title,url])=>`<a href="${esc(url)}">${esc(title)}<small>${esc(source)}</small></a>`).join('')
+const press=(id,pattern)=>{$(id).innerHTML=allNews.filter(([source,title])=>pattern.test(source+' '+title)).map(([source,title,url])=>`<a href="${esc(url)}"><small>${esc(source)}</small>${esc(title)}</a>`).join('')}
+press('press1',/Migration/)
+press('press2',/sewage pool|Public protest|neglect|hyacinth/i)
+press('press4',/sanctuary|Sekaran|YouTube/i)
+const speciesCount=allTotals.size
+$('introSpecies').textContent=speciesCount
+$('birdFacts').innerHTML=[[number(speciesCount),'bird species recorded at the Aeri','eBird and GBIF, 2014 to 2026'],[number(birdRecords.length),'sightings logged by birders','eBird and GBIF'],['Flamingos','Greater flamingos and painted storks among them','Named in public records']]
+ .map(([n,what,src])=>`<div><b>${n}</b><span>${what}</span><small>${src}</small></div>`).join('')
+const statusName={NT:'Near threatened',VU:'Vulnerable',EN:'Endangered',CR:'Critically endangered'}
+$('protectList').innerHTML=Object.entries(birdStatus).map(([name,code])=>[name,code,birdNames.indexOf(name)]).filter(([,,id])=>id>=0)
+ .sort((a,b)=>(allTotals.get(b[2])||0)-(allTotals.get(a[2])||0))
+ .map(([name,code,id])=>`<div><b>${esc(name)}</b><em class="${code.toLowerCase()}">${statusName[code]}</em><small>${number(allTotals.get(id)||0)} sighting${(allTotals.get(id)||0)===1?'':'s'} at the Aeri</small></div>`).join('')
+$('birdMore').innerHTML=birdEvidence(birdRecords,allTotals)
+const febs=observations.filter(o=>o.date.slice(5,7)==='02')
+const febOf=year=>clearest(febs.filter(o=>o.date.startsWith(year)))
+const febYears=[...new Set(febs.map(o=>o.date.slice(0,4)))]
+const first=febOf(febYears[0]), last=febOf(febYears.at(-1))
+const worst=febYears.map(febOf).reduce((a,b)=>b.veg>a.veg?b:a)
+const shots=[first,worst,last]
+$('satIntro').textContent='Satellite photos of the Aeri, all taken in February.'
+$('satTrio').innerHTML=shots.map(o=>`<figure><img src="images/${o.date}tc.webp" alt="Satellite photo of Korattur Aeri, ${dateLabel(o.date)}" loading="lazy"><figcaption><b>${monthLabel(o.date.slice(0,7))}</b>${Math.round(o.veg)}% weeds<div class="bar"><i style="width:${o.veg}%"></i></div></figcaption></figure>`).join('')
+$('satText').innerHTML=`Open water went from <b>${Math.round(first.water)}%</b> of the Aeri in ${first.date.slice(0,4)} to <b>${Math.round(worst.water)}%</b> in ${worst.date.slice(0,4)}. In ${last.date.slice(0,4)} it was <b>${Math.round(last.water)}%</b>${last.water<first.water?`, still short of ${first.date.slice(0,4)}`:''}.`
+$('waterMore').innerHTML=`<div class="chart-key"><b style="--key:#8a4388">Estimated hyacinth</b><b style="--key:#196ba1">Open water</b></div>${waterHistory()}${readingsTable()}`
+$('askText').textContent=`${number(speciesCount)} bird species already depend on it. The satellite shows the water can open up again. KAPMI believes sanctuary status would make its protection someone's duty.`
+const taleLinks=[...document.querySelectorAll('.tale-bar a')]
+const taleWatch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)taleLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'})
+for(const a of taleLinks)taleWatch.observe($(a.getAttribute('href').slice(1)))
 render()
