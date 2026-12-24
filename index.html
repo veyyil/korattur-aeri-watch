@@ -244,7 +244,9 @@ button:disabled{opacity:.45;cursor:default}
 .sat-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px}.sat-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .sat-key button{margin-left:auto;border:1px solid #196ba1;color:#196ba1;background:#fff;border-radius:99px;padding:6px 12px;font-weight:700;min-height:36px}
 .tabs button{position:relative}
-.tabs button.next,#satToggle.glow,details:has(>summary.glow){animation:nudge 2s ease-in-out infinite}
+#satToggle.glow,details:has(>summary.glow){animation:nudge 2s ease-in-out infinite}
+.tabs button.next{border:2px dotted #e0b000;animation:dots 1.6s ease-in-out infinite}
+@keyframes dots{0%,100%{border-color:#f0d77a}50%{border-color:#c99500}}
 @keyframes nudge{0%,100%{background-color:#fff}50%{background-color:#fff3c4}}
 .map-hint:not(.glow){background:#fff}
 .map-hint{font-weight:700}.hint-arrow{display:inline-block;margin-left:6px;font-size:18px;line-height:1}
@@ -370,4 +372,4 @@ button:disabled{opacity:.45;cursor:default}
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
-<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=tabs4"></script></body></html>
+<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=tabs5"></script></body></html>
