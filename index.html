@@ -238,7 +238,7 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:700px){.protect{grid-template-columns:1fr 1fr}.intro{font-size:16px}.trio{gap:6px}.trio figcaption{font-size:12px;padding:6px}.trio figcaption b{font-size:14px}.facts b{font-size:30px}.ask{padding:26px 18px}}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}.lists>div{background:#fff;border:1px solid #dfe4dc;border-radius:12px;padding:12px 14px}.lists h3{margin:0 0 6px!important}.lists small{color:#5f716c}
 .birds{margin:0 0 6px;padding-left:22px}.birds li{padding:3px 0;display:list-item}.birds li span{float:right;color:#5f716c;font-variant-numeric:tabular-nums}
-.map-hint{margin:10px 0 0;font-size:14px;color:#41514f}
+.map-hint{margin:12px 0 0;font-size:15px;color:#3d3000;background:#fff3c4;border-left:4px solid #e0b400;border-radius:8px;padding:9px 12px}
 .activity-note,.sim{display:inline-block;background:#fff4b8;color:#5b4700;border:1px solid #f0dc7a;border-radius:6px;padding:3px 9px}
 .trio .ph{position:relative}.trio .ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.trio .ph .ndvi{position:absolute;inset:0;height:100%;opacity:.85;transition:opacity .3s}.trio.plain .ndvi{opacity:0}
 .sat-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px}.sat-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -256,6 +256,7 @@ button:disabled{opacity:.45;cursor:default}
 .bank dt{color:#536760;font-size:14px}.bank dd{margin:0;font-weight:700;word-break:break-word}
 .qr{flex:0 0 auto;text-align:center}.qr img{width:200px;height:200px;display:block;border-radius:8px;border:1px solid #d5dfd9;background:#fff;padding:8px}.qr small{display:block;margin-top:6px;color:#536760}
 .target{margin-top:14px;font-size:18px;color:#153d35}.target b{font-size:26px;margin:0 6px}.target span{display:block;color:#536760;font-size:15px}
+.remark{margin-top:8px;font-size:15px;background:#fff3c4;color:#3d3000;border-radius:8px;padding:8px 12px;display:inline-block}
 .donate-btn{display:inline-block;background:#174b40;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700}
 .donate-btn:hover{text-decoration:none;filter:brightness(1.1)}
 </style></head>
@@ -265,7 +266,7 @@ button:disabled{opacity:.45;cursor:default}
 <p class="intro">Korattur Aeri is a lake of about 590 acres in north-west Chennai. <b id="introSpecies"></b> bird species have been recorded here. For years, people living around it have said it is being choked by sewage and weeds. We are KAPMI, the people's movement to protect the Aeri. On this page we put what people have said next to what the satellite and bird records show.</p>
 <p class="question">What will it take to make Korattur Aeri a bird sanctuary?</p>
 <p class="bridge">Start with the map: the birds, the water and the people of one Aeri. Then read the story below.</p>
-<p class="map-hint">The map opens on the birds. Tap <b>Water</b> or <b>KAPMI work</b> to see the water and our work, or <b>All together</b> to see everything at once.</p>
+<p class="map-hint">Tap <b>Water</b> or <b>KAPMI work</b> to see the water and our work, or <b>All together</b> to see everything at once.</p>
 <div class="tabs" id="explore"></div>
 <div class="frame"><div id="story" class="chapter-overview"></div><div class="layout"><div id="map" aria-label="Interactive map of Korattur Aeri">
 <div id="world"><img id="base" alt="Korattur Aeri"><img id="water" alt=""><img id="vegetation" alt=""><svg id="outline" viewBox="0 0 1568 1500"><polygon fill="#33a58c12" stroke="#a2ffe0" stroke-width="2" stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/></svg><div id="markers"></div></div>
@@ -352,6 +353,7 @@ button:disabled{opacity:.45;cursor:default}
 <h2>Help us keep this page running</h2>
 <p>This page is a demo built on past records. To run it on our website with live satellite and bird data every month, we need to build it properly and set it up to run. Please contribute to KAPMI.</p>
 <p class="target">Funding target: <b>₹45,430</b></p>
+<p class="remark">Please write <b>Dashboard</b> in the payment remarks, so we can track donations for this page.</p>
 <div class="pay">
 <div class="bank"><h3>Bank transfer</h3>
 <dl><dt>Account name</dt><dd>Korattur Aeri Padukappu Makkal Iyakkam</dd><dt>Account number</dt><dd>925010006561809</dd><dt>Bank</dt><dd>Axis Bank, Annanagar</dd><dt>IFSC</dt><dd>UTIB0000016</dd></dl></div>
@@ -359,7 +361,7 @@ button:disabled{opacity:.45;cursor:default}
 </div>
 <a class="donate-btn" href="https://kapmi.org/" target="_blank" rel="noopener">Donate on kapmi.org ↗</a>
 </section>
-<details id="sources"><summary class="glow">How we know · sources and limits</summary>
+<details id="sources"><summary>How we know · sources and limits</summary>
 <p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped Aeri boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species of conservation concern are named; their status is the IUCN Red List category carried by GBIF. Map points are birders' approximate checklist spots, not nests or roosts. From 2026, sightings also come straight from eBird checklists logged at the Aeri, updated on the 1st of every month. Data: eBird, Cornell Lab of Ornithology.</p>
 <p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
 <p><b>Maps.</b> Dated satellite imagery is from Sentinel-2. Street map © OpenStreetMap contributors. The dashed line is the study boundary. Cloudy dates show the cloudy image with the latest clear readings in the selected period when available.</p>
@@ -367,4 +369,4 @@ button:disabled{opacity:.45;cursor:default}
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
-<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=glow3"></script></body></html>
+<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=hint1"></script></body></html>
