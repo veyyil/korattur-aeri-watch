@@ -248,6 +248,16 @@ button:disabled{opacity:.45;cursor:default}
 summary.glow{border-radius:8px}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 1px rgba(240,180,0,.45),0 0 4px 0 rgba(240,180,0,.25)}50%{box-shadow:0 0 0 1.5px rgba(240,180,0,.6),0 0 9px 1px rgba(240,180,0,.3)}}
 @media(prefers-reduced-motion:reduce){.tabs button.next,.glow{animation:none}}
+.donate{margin:0 0 30px;padding:28px 22px;border-radius:16px;background:#fff;border:1px solid #d5dfd9}
+.donate h2{margin:0 0 10px}.donate p{max-width:720px}
+.pay{display:flex;flex-wrap:wrap;gap:20px;margin:18px 0}
+.bank{flex:1 1 280px;background:#f3f7f4;border-radius:12px;padding:16px 18px}
+.bank h3{margin:0 0 8px;font-size:17px}
+.bank dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.bank dt{color:#536760;font-size:14px}.bank dd{margin:0;font-weight:700;word-break:break-word}
+.qr{flex:0 0 auto;text-align:center}.qr img{width:200px;height:200px;display:block;border-radius:8px;border:1px solid #d5dfd9;background:#fff;padding:8px}.qr small{display:block;margin-top:6px;color:#536760}
+.donate-btn{display:inline-block;background:#174b40;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700}
+.donate-btn:hover{text-decoration:none;filter:brightness(1.1)}
 </style></head>
 <body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Aeri map</a><a href="#tale">The story</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
 <main><h1>Korattur Aeri Watch</h1>
@@ -338,6 +348,16 @@ summary.glow{border-radius:8px}
 <h2>Declare Korattur Aeri a bird sanctuary, and keep it protected.</h2>
 <p id="askText"></p>
 </section>
+<section class="donate" id="donate">
+<h2>Help us keep this page running</h2>
+<p>This page is a demo built on past records. To run it on our website with live satellite and bird data every month, we need to build it properly and set it up to run. That costs <b>₹45,430</b>, one time, including GST. Please contribute to KAPMI.</p>
+<div class="pay">
+<div class="bank"><h3>Bank transfer</h3>
+<dl><dt>Account name</dt><dd>Korattur Aeri Padukappu Makkal Iyakkam</dd><dt>Account number</dt><dd>925010006561809</dd><dt>Bank</dt><dd>Axis Bank, Annanagar</dd><dt>IFSC</dt><dd>UTIB0000016</dd></dl></div>
+<div class="qr" id="payQr" hidden></div>
+</div>
+<a class="donate-btn" href="https://kapmi.org/" target="_blank" rel="noopener">Donate on kapmi.org ↗</a>
+</section>
 <details id="sources"><summary class="glow">How we know · sources and limits</summary>
 <p><b>Birds.</b> The dashboard includes <span id="sourceBirdCount"></span> from eBird and other GBIF sources. It includes points inside the mapped Aeri boundary or up to 20 m outside it. Each sighting is a species record, not a count of individual birds. Survey effort varies by time and place. Species of conservation concern are named; their status is the IUCN Red List category carried by GBIF. Map points are birders' approximate checklist spots, not nests or roosts. From 2026, sightings also come straight from eBird checklists logged at the Aeri, updated on the 1st of every month. Data: eBird, Cornell Lab of Ornithology.</p>
 <p><b>Water.</b> The Sentinel-2 archive has 145 usable observations and 39 cloudy entries across a 592-acre analysis area. We label mapped plant cover “Water hyacinth cover estimate” as a proxy for floating plant mats. The satellite classification can include other plants and cannot confirm species, water quality or what caused the cover. Sewage can add nutrients that support plant growth. Compare similar seasons and check conditions in the field. Open-water acreage is estimated from the classified share of the study area. The murkiness index is a visual proxy, with no laboratory units.</p>
@@ -346,4 +366,4 @@ summary.glow{border-radius:8px}
 <p><b>Share thumbnail.</b> Adapted from a photo by PARITHIMATHI. The adaptation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Flamingos_at_Korattur_Lake.jpg">Original photograph</a></p>
 </details></main>
 <footer class="site-footer"><div>Built by <strong>Reckoning River</strong></div></footer>
-<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=glow2"></script></body></html>
+<script src="data.js"></script><script src="archive.js"></script><script src="ebird.js"></script><script src="app.js?v=donate1"></script></body></html>
