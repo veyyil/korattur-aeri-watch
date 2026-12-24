@@ -564,6 +564,18 @@ $('satText').innerHTML=`Open water went from <b>${Math.round(first.water)}%</b> 
 $('waterMore').innerHTML=`<div class="chart-key"><b style="--key:#8a4388">Estimated hyacinth</b><b style="--key:#196ba1">Open water</b></div>${waterHistory()}${readingsTable()}`
 $('askText').textContent=`${number(speciesCount)} bird species already depend on it. The satellite shows the water can open up again. KAPMI believes sanctuary status would make its protection someone's duty.`
 const taleLinks=[...document.querySelectorAll('.tale-bar a')]
-const taleWatch=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)taleLinks.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'})
-for(const a of taleLinks)taleWatch.observe($(a.getAttribute('href').slice(1)))
+const taleSections=taleLinks.map(a=>$(a.getAttribute('href').slice(1)))
+const taleBar=document.querySelector('.tale-bar')
+let taleTick=false
+function markTale(){
+ taleTick=false
+ const line=taleBar.getBoundingClientRect().bottom+12
+ let current=-1
+ taleSections.forEach((section,i)=>{if(section.getBoundingClientRect().top<=line)current=i})
+ if(current>=0&&taleSections[current].getBoundingClientRect().bottom<=line)current=$('ask').getBoundingClientRect().top<=line?-1:current
+ taleLinks.forEach((a,i)=>a.classList.toggle('cur',i===current))
+}
+addEventListener('scroll',()=>{if(!taleTick){taleTick=true;requestAnimationFrame(markTale)}},{passive:true})
+addEventListener('resize',markTale)
+markTale()
 render()
