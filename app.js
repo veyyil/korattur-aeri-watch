@@ -222,8 +222,9 @@ function selectChapter(i,scroll=false){
  const leaving=chapter
  chapter=i
  layers=[...defaults[i]]
- const onThisMonth=start.slice(0,7)===thisMonth&&end.slice(0,7)===thisMonth
- if(i===1&&leaving!==1)applyMonths(thisMonth,thisMonth)
+ const clearMonth=latest.date.slice(0,7)
+ const onThisMonth=start.slice(0,7)===clearMonth&&end.slice(0,7)===clearMonth
+ if(i===1&&leaving!==1){applyMonths(clearMonth,clearMonth);pickedScene=latest;render()}
  else if(i!==1&&leaving===1&&onThisMonth)applyMonths(firstMonth,lastMonth)
  else render()
  if(scroll)$('explore').scrollIntoView({block:'start'})
