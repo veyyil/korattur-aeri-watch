@@ -481,8 +481,8 @@ function render(){
  const bodies=[
   overview('Bird diversity',totals.size,'Bird species recorded',`<p>${number(records.length)} sightings from ${dateLabel(start)} to ${dateLabel(end)}. ${plottedThrough?'Latest bird record '+plottedThrough+'. ':''}Tap a pink circle for sightings at that spot.</p><a href="https://ebird.org/hotspot/L4991476">View on eBird</a>`),
   shot?overview('Water & habitat',shot.veg+'%','Water hyacinth cover estimate',`<p>Open water covered ${shot.water}% of the study area, or about ${acres} acres, on ${dateLabel(shot.date)}. Tap a highlighted spot for its reading.</p><small>Sewage can fuel plant growth. The estimate covers surface plants. Compare similar seasons and verify species in the field.</small>`):'<div class="copy"><h3>Water & habitat</h3><p>No clear observation in the selected period.</p></div>',
-  overview('Community action','210+','Sundays of cleaning',`<p>347 volunteers · our YouTube channel, May 2026</p><p><b>${work.length} activities in this period.</b> Tap a work marker or photo for details.</p><small class="activity-note"><b>Activity records are simulated.</b></small>`),
-  '<div class="copy"><h3>All together</h3><div class="overview-copy"><p>Choose map layers to explore birds, water and KAPMI work in the same period.</p><small class="activity-note"><b>Activity records are simulated.</b></small></div></div>'
+  overview('Community action','210+','Sundays of cleaning',`<p>347 volunteers · our YouTube channel, May 2026</p><p><b>${work.length} activities in this period.</b> Tap a work marker or photo for details.</p><small class="activity-note"><b>Simulated data for demo.</b> These activity records are not real.</small>`),
+  '<div class="copy"><h3>All together</h3><div class="overview-copy"><p>Choose map layers to explore birds, water and KAPMI work in the same period.</p><small class="activity-note"><b>Simulated data for demo.</b> These activity records are not real.</small></div></div>'
  ]
  story.innerHTML=bodies[chapter]
  for(const label of $('layerOptions').querySelectorAll('label[data-layer-row]')){
