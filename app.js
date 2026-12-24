@@ -562,7 +562,7 @@ $('satIntro').textContent='Satellite photos of the Aeri, all taken in February.'
 $('satTrio').innerHTML=shots.map(o=>`<figure><img src="images/${o.date}tc.webp" alt="Satellite photo of Korattur Aeri, ${dateLabel(o.date)}" loading="lazy"><figcaption><b>${monthLabel(o.date.slice(0,7))}</b>${Math.round(o.veg)}% weeds<div class="bar"><i style="width:${o.veg}%"></i></div></figcaption></figure>`).join('')
 $('satText').innerHTML=`Open water went from <b>${Math.round(first.water)}%</b> of the Aeri in ${first.date.slice(0,4)} to <b>${Math.round(worst.water)}%</b> in ${worst.date.slice(0,4)}. In ${last.date.slice(0,4)} it was <b>${Math.round(last.water)}%</b>${last.water<first.water?`, still short of ${first.date.slice(0,4)}`:''}.`
 $('waterMore').innerHTML=`<div class="chart-key"><b style="--key:#8a4388">Estimated hyacinth</b><b style="--key:#196ba1">Open water</b></div>${waterHistory()}${readingsTable()}`
-$('askText').textContent=`${number(speciesCount)} bird species already depend on it. The satellite shows the water can open up again. We believe sanctuary status would make its protection someone's duty.`
+$('askText').textContent=`${number(speciesCount)} bird species have been recorded at Korattur Aeri, ${Object.keys(birdStatus).length} of them at risk worldwide. The data shows a lake under strain, but one that can heal. As a bird sanctuary, it would be protected from sewage, pollution and encroachment.`
 const taleLinks=[...document.querySelectorAll('.tale-bar a')]
 const taleSections=taleLinks.map(a=>$(a.getAttribute('href').slice(1)))
 const taleBar=document.querySelector('.tale-bar')
