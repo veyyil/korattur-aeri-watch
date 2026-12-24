@@ -240,6 +240,9 @@ button:disabled{opacity:.45;cursor:default}
 .birds{margin:0 0 6px;padding-left:22px}.birds li{padding:3px 0;display:list-item}.birds li span{float:right;color:#5f716c;font-variant-numeric:tabular-nums}
 .map-hint{margin:10px 0 0;font-size:14px;color:#41514f}
 .activity-note,.sim{display:inline-block;background:#fff4b8;color:#5b4700;border:1px solid #f0dc7a;border-radius:6px;padding:3px 9px}
+.trio .ph{position:relative}.trio .ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.trio .ph .ndvi{position:absolute;inset:0;height:100%;opacity:.85;transition:opacity .3s}.trio.plain .ndvi{opacity:0}
+.sat-key{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px}.sat-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sat-key button{margin-left:auto;border:1px solid #196ba1;color:#196ba1;background:#fff;border-radius:99px;padding:6px 12px;font-weight:700;min-height:36px}
 </style></head>
 <body><header><nav><a class="flex brand" href="https://kapmi.org/"><img src="kapmi.jpg" alt="KAPMI logo"><span>Korattur Aeri Padukappu Makkal Iyakkam</span></a><a href="#explore">Aeri map</a><a href="#tale">The story</a><a href="#sources" onclick="document.getElementById('sources').open=true">Sources</a></nav></header>
 <main><h1>Korattur Aeri Watch</h1>
@@ -307,8 +310,10 @@ button:disabled{opacity:.45;cursor:default}
 <p class="kicker">3 · What the satellite shows</p>
 <h2 id="satTitle">The weeds took over the water, and have not fully gone</h2>
 <p id="satIntro"></p>
+<div class="sat-key"><span><i style="background:#3f9a3a"></i>Weeds</span><span><i style="background:#3c78b4"></i>Open water</span><span><i style="background:#e6d28a"></i>Mud, banks and edges</span><button type="button" id="satToggle" aria-pressed="true">Show the plain photos</button></div>
 <div class="trio" id="satTrio"></div>
 <p id="satText"></p>
+<p class="caveat">Weeds and open water don't add up to 100%. The rest of the study area is mud, shallow banks, the bund edge and squares that mix land and water.</p>
 <p class="caveat">Estimates from Sentinel-2 photos (10 m squares), not checked on the ground. News reports link the weed growth to sewage. The satellite shows the weeds, not their cause.</p>
 <details class="more"><summary>See every reading since 2017</summary><div id="waterMore"></div></details>
 <button class="to-map" data-go="1">See how the weed cover changed on the map ↑</button>
